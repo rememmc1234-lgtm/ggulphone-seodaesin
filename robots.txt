@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rememmc1234-lgtm.github.io/ggulphone-seodaesin/sitemap.xml
+Sitemap: http://3.38.23.27/seodaesin/sitemap.xml
