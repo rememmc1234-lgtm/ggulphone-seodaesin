@@ -55,7 +55,7 @@ NOTICES = [
     "표시 금액은 공시지원금(공통지원금)과 매장 추가지원금을 반영한 현금완납 기준 금액이며, 요금제 유지 조건을 지켜야 합니다.",
     "기본 시세는 부가서비스 미포함 기준입니다. 부가서비스 가입, 기타 결합 상품, 다른 요금제로 개통을 원하시는 경우 별도 문의해 주세요.",
     "‘-’(마이너스) 금액은 매장에서 지급하는 차비(부가세 10% 차감 반영)입니다.",
-    "선택약정(요금 25% 할인)으로 개통하면 공시지원금은 적용되지 않습니다. 기기값은 현금완납가 + 공시지원금으로 계산하고, 월 요금에서 25%를 할인합니다.",
+    "선택약정(요금 25% 할인)으로 개통하면 공시지원금은 적용되지 않습니다. 기기값은 단가표의 선택약정 기준(출고가 − 선택약정 추가지원금)으로 계산하고, 월 요금에서 25%를 할인합니다.",
     "할부 개통 시 추가 +5만원이 발생하며, 연 5.9% 할부이자는 별도입니다.",
     "재고와 통신사 정책에 따라 시세가 변동될 수 있습니다.",
 ]
@@ -64,7 +64,7 @@ CONDITION_ROWS = [
     ("요금제", "대표 요금제와 유지 기간을 지켜야 지원금이 유지됩니다."),
     ("부가서비스", "기본 시세는 부가서비스 미포함 기준입니다. 부가서비스·기타 결합 상품·다른 요금제는 별도 문의해 주세요."),
     ("결제 방식", "시세표는 현금완납 기준입니다. 할부 개통 시 +5만원과 연 5.9% 할부이자가 발생합니다."),
-    ("선택약정", "선택약정(요금 25% 할인) 개통 시 기기값은 현금완납가 + 공시지원금으로 계산합니다."),
+    ("선택약정", "선택약정(요금 25% 할인) 개통 시 기기값은 출고가 − 선택약정 추가지원금(단가표 선약 열)으로 계산하고 월 요금에서 25%를 할인합니다."),
     ("재고·정책", "재고와 통신사 정책에 따라 금액이 달라질 수 있습니다."),
 ]
 
@@ -90,6 +90,22 @@ def calc_text(r, common, store):
     return f"{base} = {r['final']:,}원 → {r['display']}만원"
 
 
+def sy_block(r):
+    """선택약정 기준 기기값(부가서비스 없음 기준). KT처럼 단가표 선약 열이 없으면 None."""
+    sy = r.get("seonyak")
+    if not sy:
+        return None
+    base = f'출고가 {r["price"]:,} − 선택약정 추가지원금 {sy["extra"]:,}'
+    if sy["final"] < 0:
+        calc = f'{base} = −{abs(sy["final"]):,}원 (부가세 {sy["vat"]:,} 차감) → -{abs(sy["display"])}만원'
+    else:
+        calc = f'{base} = {sy["final"]:,}원 → {sy["display"]}만원'
+    return {
+        "final": sy["final"], "display": sy["display"], "extra": sy["extra"],
+        "support": sy["support"], "text": sy["text"], "cash": sy["final"] < 0, "calc": calc,
+    }
+
+
 def offer(r):
     label = rules.CARRIER_LABEL[r["carrier"]]
     plan = PLANS[label]
@@ -110,6 +126,8 @@ def offer(r):
         "cash": r["final"] < 0,
         "vat": r["vat"],
         "calc": calc_text(r, r["gongsi"], store),
+        "vas": r.get("vas", 0),
+        "seonyak": sy_block(r),
         "plan": {
             "name": plan["name"],
             "monthly": plan["monthly"],
@@ -135,6 +153,7 @@ def build(as_of, note, branch="all"):
             for o in offers["SKT"][tk]:
                 for k in ("price", "priceMan", "common", "commonMan", "store", "storeMan", "final", "display", "vat"):
                     o[k] = None
+                o["seonyak"] = None
                 o["text"] = "별도 문의"
                 o["calc"] = ""
                 o["cash"] = False

@@ -2,8 +2,9 @@
    prices.json(오늘 시세)과 site.json(지점 설정)만 읽는다.
    - 시세표 기본값은 공시지원금(공통지원금) + 현금완납 기준
    - 결제 방식: 현금완납(기본) / 할부개통(+5만원, 연 5.9% 할부이자)
-   - 선택약정: 기기값 = 현금완납가 + 공시지원금, 월 요금 25% 할인
-   - 그 밖(다른 기종, 중가/저가 요금제) → 1:1 견적 문의 카드
+   - 선택약정: 기기값 = 단가표 선택약정 기준(출고가 − 선택약정 추가지원금), 월 요금 25% 할인
+   - 제휴카드: 통신사별 단말할부형(라이트할부)=기기값 24개월분 선할인 / 요금할인형(청구할인)=월 요금 할인
+   - 그 밖(다른 기종, 중가/저가 요금제, KT 선택약정) → 1:1 견적 문의 카드
    - 제휴카드·결합·알뜰폰은 '선택' 항목. 기본 가격은 언제나 제휴카드 미적용 기준. */
 (function () {
   'use strict';
@@ -22,10 +23,10 @@
   };
 
   var prices = null, site = null, branch = {}, quoteCfg = {};
-  var state = { q: '', carrier: 'SKT', type: 'MNP', discount: 'gongsi', pay: 'cash', plan: 'main', card: false, bundle: false, mvno: false };
+  var state = { q: '', carrier: 'SKT', type: 'MNP', discount: 'gongsi', pay: 'cash', plan: 'main', cardType: '', cardId: -1, bundle: false, mvno: false };
   var DISCOUNT = [{ key: 'gongsi', label: '공통지원금' }, { key: 'seonyak', label: '선택약정' }];
   var PAYMENTS = [{ key: 'cash', label: '현금완납' }, { key: 'install', label: '할부개통' }];
-  var INSTALL_ADD = 50000, INSTALL_RATE = 0.059, INSTALL_MONTHS = 24, SEONYAK_OFF = 0.25;
+  var INSTALL_ADD = 50000, INSTALL_RATE = 0.059, INSTALL_MONTHS = 24, SEONYAK_OFF = 0.25, CARD_MONTHS = 24;
 
   function loadJSON(path) {
     return fetch(path, { cache: 'no-cache' }).then(function (r) {
@@ -35,6 +36,12 @@
   }
 
   function isBlocked(carrier) { return (branch.blocked || []).indexOf(carrier) !== -1; }
+  function cardsFor(carrier, type) { return ((quoteCfg.cards || {})[carrier] || {})[type] || []; }
+  function currentCard() {
+    if (!state.cardType || state.cardId < 0) return null;
+    return cardsFor(state.carrier, state.cardType)[state.cardId] || null;
+  }
+  function cardTypeLabel(t) { return t === 'installment' ? '단말할부형(라이트할부)' : '요금할인형(청구할인)'; }
   function planTier(key) { return (quoteCfg.planTiers || []).filter(function (t) { return t.key === key; })[0] || {}; }
   function telHref() { return branch.phone ? 'tel:' + branch.phone : '#visit'; }
   function kakaoHref() { return (site.links && site.links.kakao) || telHref(); }
@@ -67,21 +74,30 @@
     return P * r / (1 - Math.pow(1 + r, -months));
   }
 
-  /* 시세표는 공시지원금 + 현금완납 기준.
-     - 할부개통: 기기값 +5만원 후 연 5.9% 24개월 원리금균등
-     - 선택약정: 기기값 = 현금완납가 + 공시지원금, 월 요금 25% 할인 */
+  /* 시세표는 공시지원금 + 현금완납 기준(부가서비스 없음).
+     - 선택약정: 기기값 = prices.json 의 seonyak.final (출고가 − 선택약정 추가지원금), 월 요금 25% 할인
+     - 단말할부형 카드: 월 할인액 × 24개월만큼 기기값을 먼저 깎고(선할인) 그 원금으로 할부 계산
+     - 요금할인형 카드: 월 요금에서 카드 청구할인액만큼 차감
+     - 할부개통: (기기값) +5만원 후 연 5.9% 24개월 원리금균등 */
   function monthlyFor(o) {
     var seonyak = state.discount === 'seonyak';
-    var device = seonyak ? Number(o.final) + Number(o.common || 0) : Number(o.final);
+    var card = currentCard();
+    var deviceBase = seonyak ? Number(o.seonyak.final) : Number(o.final);
+    var deviceDiscount = (card && state.cardType === 'installment')
+      ? Math.min(card.monthly * CARD_MONTHS, Math.max(0, deviceBase)) : 0;
+    var device = Math.max(0, deviceBase - deviceDiscount);
     var base = device + (state.pay === 'install' ? INSTALL_ADD : 0);
     var principal = state.pay === 'install' ? Math.max(0, base) : 0;
     var installment = principal > 0 ? pmt(principal, INSTALL_RATE, INSTALL_MONTHS) : 0;
     var planMonthly = Number(o.plan.monthly);
     var discount = seonyak ? Math.round(planMonthly * SEONYAK_OFF) : 0;
+    var billCard = (card && state.cardType === 'bill') ? card.monthly : 0;
     return {
-      seonyak: seonyak, device: device, base: base, principal: principal, installment: installment,
-      planMonthly: planMonthly, discount: discount, payPlan: planMonthly - discount,
-      total: planMonthly - discount + installment
+      seonyak: seonyak, card: card, deviceBase: deviceBase, deviceDiscount: deviceDiscount,
+      device: device, base: base, principal: principal, installment: installment,
+      planMonthly: planMonthly, discount: discount, billCard: billCard,
+      payPlan: planMonthly - discount - billCard,
+      total: planMonthly - discount - billCard + installment
     };
   }
 
@@ -106,6 +122,11 @@
       var btn = e.target.closest('button[data-key]');
       if (!btn) return;
       state[key] = btn.getAttribute('data-key');
+      if (key === 'carrier') {
+        state.cardType = ''; state.cardId = -1;
+        var ct = $('#cardType'); if (ct) ct.value = '';
+        if (state._fillCardSelect) state._fillCardSelect();
+      }
       buildControls();
       render();
     });
@@ -149,27 +170,48 @@
   }
 
   /* ── 결과 ───────────────────────────────────────────────── */
-  function cardBlock(total) {
-    var c = quoteCfg.card || {};
-    if (!state.card) return '';
-    var min = c.min || 18000, max = c.max || 20000, months = c.months || 24;
-    var after = total ? { min: Math.max(0, total - max), max: Math.max(0, total - min) } : null;
-    return '<div class="card-note">' +
-      '<div class="cn-head"><strong>제휴카드 선택 시 (선택)</strong><span>' + esc(c.label || '월 30만원 이상 사용 시 청구할인') + '</span></div>' +
+  function cardBlock(o, total) {
+    var card = currentCard();
+    if (!card) {
+      var inst = cardsFor(state.carrier, 'installment');
+      var bill = cardsFor(state.carrier, 'bill');
+      if (!inst.length && !bill.length) return '';
+      var top = inst[0] || bill[0];
+      return '<div class="card-note">' +
+        '<div class="cn-head"><strong>' + esc(state.carrier) + ' 제휴카드 (선택)</strong><span>위 제휴카드에서 고르면 바로 반영됩니다</span></div>' +
+        '<ul class="cn-list">' +
+          '<li>단말할부형 ' + inst.length + '종 · 요금할인형 ' + bill.length + '종 · 최대 월 ' + esc(won(Math.max.apply(null, [0].concat(inst.map(function (c) { return c.monthly; }), bill.map(function (c) { return c.monthly; }))))) + ' 할인</li>' +
+          '<li>예: ' + esc(top.name) + ' — 월 ' + esc(won(top.monthly)) + (top.rate ? ' · 할부이자 연 ' + top.rate + '%' : '') + '</li>' +
+          '<li>카드사 전월 실적·할인 조건을 충족해야 하며, 필수 조건이 아닙니다.</li>' +
+        '</ul>' +
+        '<p class="cn-note">시세표 기본 가격은 제휴카드 미적용 기준입니다.</p>' +
+      '</div>';
+    }
+    var isInst = state.cardType === 'installment';
+    var total24 = card.monthly * CARD_MONTHS;
+    var after = total ? Math.max(0, total - (isInst ? 0 : card.monthly)) : null;
+    return '<div class="card-note is-on">' +
+      '<div class="cn-head"><strong>' + esc(card.name) + '</strong><span>' + esc(cardTypeLabel(state.cardType)) + '</span></div>' +
       '<ul class="cn-list">' +
-        '<li>월 약 ' + esc(manLabel(min)) + '~' + esc(manLabel(max)) + ' 청구할인 × ' + months + '개월 = 약 ' +
-          esc(manLabel(min * months)) + '~' + esc(manLabel(max * months)) + ' 통신료 절감 예시</li>' +
-        (after ? '<li>월 예상 납부액 약 ' + esc(won(after.min)) + '~' + esc(won(after.max)) + ' (요금제 + 기기 납부액 − 카드 청구할인 예시)</li>' : '') +
-        '<li>필수 조건이 아닙니다. 카드사 전월 실적·할인 조건을 확인해야 합니다.</li>' +
+        '<li>월 ' + esc(won(card.monthly)) + ' × ' + CARD_MONTHS + '개월 = ' + esc(won(total24)) + (isInst ? ' 기기값 선할인' : ' 요금 청구할인') + '</li>' +
+        (isInst
+          ? '<li>기기값 ' + esc(wonSigned(currentBase(o))) + ' → 카드 적용 ' + esc(wonSigned(currentBase(o) - Math.min(total24, Math.max(0, currentBase(o))))) + ' 기준으로 할부를 계산합니다.</li>'
+          : '<li>월 납부액에서 ' + esc(won(card.monthly)) + '이 빠집니다' + (after ? ' (월 약 ' + esc(won(after)) + ')' : '') + '.</li>') +
+        (card.rate ? '<li>할부이자 연 ' + card.rate + '% (24개월 원리금균등)</li>' : '') +
+        '<li>카드사 전월 실적·할인 조건 충족 시 적용되는 예시이며, 필수 조건이 아닙니다.</li>' +
       '</ul>' +
-      '<p class="cn-note">시세표 가격은 제휴카드 미적용 기준입니다. 카드 혜택은 통신료 청구할인으로, 기기 가격과 별개입니다.</p>' +
     '</div>';
   }
+
+  function currentBase(o) { return o ? (state.discount === 'seonyak' ? Number(o.seonyak.final) : Number(o.final)) : 0; }
 
   function monthlyBlock(o, m) {
     var rows = '<div><span>요금제 월 요금</span><b>' + won(m.planMonthly) + '</b></div>';
     if (m.seonyak) {
       rows += '<div class="sub2"><span>선택약정 25% 할인</span><b>−' + won(m.discount) + '</b></div>';
+    }
+    if (m.billCard) {
+      rows += '<div class="sub2"><span>제휴카드 요금할인 (' + esc(m.card.name) + ')</span><b>−' + won(m.billCard) + '</b></div>';
     }
     if (state.pay === 'install') {
       rows += '<div><span>기기 할부금 (24개월 · 연 5.9%)</span><b>' + won(m.installment) + '</b></div>' +
@@ -177,15 +219,15 @@
     } else {
       rows += '<div><span>기기값 (현금완납 · 별도)</span><b>' + wonSigned(m.device) + '</b></div>';
     }
-    rows += '<div class="sum"><span>월 납부 합계</span><b>' + won(m.total) + '</b></div>';
-    if (state.card) {
-      var c = quoteCfg.card || {};
-      var min = Math.max(0, m.total - (c.max || 20000)), max = Math.max(0, m.total - (c.min || 18000));
-      rows += '<div class="sub"><span>제휴카드 선택 시</span><b>약 ' + won(min) + '~' + won(max) + '</b></div>';
+    if (m.deviceDiscount) {
+      rows += '<div class="sub2"><span>제휴카드 기기값 선할인 (' + esc(m.card.name) + ' ' + CARD_MONTHS + '개월)</span><b>−' + won(m.deviceDiscount) + '</b></div>';
     }
+    rows += '<div class="sum"><span>월 납부 합계</span><b>' + won(m.total) + '</b></div>';
     var note = m.seonyak
       ? '선택약정은 월 요금 25% 할인으로 계산한 예시입니다. 정확한 조건은 카톡·매장 상담으로 확인해 주세요.'
-      : '요금제 유지 기간 6개월 이후 변경 가능 · 중가·저가 요금제는 지원금이 달라 별도 견적이 필요합니다.';
+      : '요금제 유지 기간 6개월 이후 변경 가능 · 중가·저가 요금제는 지원금이 달라 1:1 상담으로 안내합니다.';
+    if (m.card) note += ' 제휴카드는 카드사 전월 실적 조건 충족 시 적용되는 예시입니다.';
+    if (m.card && state.pay === 'cash' && state.cardType === 'installment') note += ' 단말할부형은 할부개통을 함께 고르면 월 납부액이 줄어듭니다.';
     return '<div class="fr-monthly"><p class="fm-k">월 예상 납부액 미리보기</p><div class="fm-grid">' + rows + '</div>' +
       '<p class="fm-note">' + note + '</p></div>';
   }
@@ -196,7 +238,8 @@
       state.discount === 'gongsi' ? '공시지원금(공통지원금)' : '선택약정 25%',
       state.pay === 'cash' ? '현금완납' : '할부개통',
       planTier(state.plan).label || ''];
-    if (state.card) chips.push('제휴카드 청구할인');
+    var card = currentCard();
+    if (card) chips.push(card.name + ' (' + (state.cardType === 'installment' ? '단말할부형' : '요금할인형') + ')');
     if (state.bundle) chips.push('인터넷+TV 결합');
     if (state.mvno) chips.push('알뜰폰 문의');
     return '<div class="fr-pick"><span class="fp-k">내가 고른 조건</span>' +
@@ -209,13 +252,15 @@
     var idx = ((prices.offers[state.carrier] || {})[state.type] || []).indexOf(o);
     var m = monthlyFor(o);
     var priceLabel = m.seonyak ? '선택약정 기기값' : (state.pay === 'install' ? '할부 기기값' : '현금완납가');
-    var priceValue = (m.seonyak || state.pay === 'install') ? wonSigned(m.base) : esc(o.text);
+    if (m.deviceDiscount && !m.seonyak) priceLabel = '기기값 (카드 선할인 반영)';
+    var priceValue = (m.seonyak || state.pay === 'install' || m.deviceDiscount) ? wonSigned(m.base) : esc(o.text);
     var totalSub = '요금제 ' + won(m.planMonthly) +
       (m.seonyak ? ' − 선택약정 25%' : '') +
       (state.pay === 'install' ? ' + 기기 할부 24개월' : ' · 기기값 별도');
     var calcRows = m.seonyak
-      ? '<div><span>현금완납가</span><b>' + wonSigned(o.final) + '</b></div>' +
-        '<div><span>공시지원금 (미적용)</span><b>+' + esc(o.commonMan) + '만원</b></div>' +
+      ? '<div><span>출고가</span><b>' + esc(o.priceMan) + '만원</b></div>' +
+        '<div><span>공시지원금 (미적용)</span><b>0원</b></div>' +
+        '<div><span>선택약정 추가지원금</span><b>−' + esc(manLabel(o.seonyak.extra)) + '</b></div>' +
         '<div><span>선택약정 기기값</span><b>' + wonSigned(m.device) + '</b></div>'
       : '<div><span>출고가</span><b>' + esc(o.priceMan) + '만원</b></div>' +
         '<div><span>공통지원금</span><b>−' + esc(o.commonMan) + '만원</b></div>' +
@@ -252,7 +297,7 @@
       ['할인 방식', state.discount === 'gongsi' ? '공시지원금(공통지원금)' : '선택약정 (요금 25% 할인)'],
       ['결제 방식', state.pay === 'cash' ? '현금완납' : '할부개통 (24개월)'],
       ['희망 요금제', planTier(state.plan).label || ''],
-      ['제휴카드', state.card ? '선택함 (월 30만원 이상 사용 시 청구할인)' : '미적용'],
+      ['제휴카드', currentCard() ? currentCard().name + ' · ' + cardTypeLabel(state.cardType) + ' · 월 ' + won(currentCard().monthly) : '미적용'],
       ['인터넷+TV 결합', state.bundle ? '문의' : '해당 없음'],
       ['알뜰폰(MVNO)', state.mvno ? '개통 문의' : '해당 없음']
     ];
@@ -271,11 +316,11 @@
     }).join('');
     return '<article class="fr-quote">' +
       '<p class="fr-k">CUSTOM QUOTE</p>' +
-      '<h3>선택하신 조건으로 1:1 견적 확인하기</h3>' +
+      '<h3>해당 요금제로 1:1 문의하기</h3>' +
       '<p class="fr-reason">' + esc(reason) + '</p>' +
       '<dl class="fr-summary">' + rows + '</dl>' +
       '<div class="fr-actions">' +
-        '<button type="button" class="btn btn-solid" id="copyQuote">조건 복사 후 카톡 문의</button>' +
+        '<button type="button" class="btn btn-solid" id="copyQuote">해당 요금제로 1:1 문의하기 (조건 복사 후 카톡)</button>' +
         '<a class="btn btn-ghost" href="' + esc(telHref()) + '">전화 문의</a>' +
       '</div>' +
       '<p class="fr-copy-msg" id="copyMsg" hidden>조건이 복사됐습니다. 카카오톡 상담창에 붙여넣어 주세요.</p>' +
@@ -310,9 +355,19 @@
     var matches = findMatches(state.q);
     var tier = state.plan;
 
+    if (state.discount === 'seonyak') {
+      var sy = matches.filter(function (o) { return o.seonyak; });
+      if (matches.length && !sy.length) {
+        box.innerHTML = pickBar() + quoteCard(state.carrier + '는 오늘 단가표에 선택약정 기준액이 없어 1:1로 확인해 드립니다. 공시지원금 기준 가격은 할인 방식을 공통지원금으로 바꾸면 바로 보실 수 있습니다.');
+        bindResult(box);
+        return;
+      }
+      matches = sy;
+    }
+
     if (matches.length && tier === 'main') {
       box.innerHTML = pickBar() + '<div class="fr-list">' + matches.slice(0, 3).map(matchCard).join('') + '</div>' +
-        cardBlock(matches[0] ? monthlyFor(matches[0]).total : 0);
+        cardBlock(matches[0], matches[0] ? monthlyFor(matches[0]).total : 0);
       bindResult(box);
       return;
     }
@@ -320,9 +375,9 @@
     var reason;
     if (!state.q) reason = '기종을 정하지 않으셔도 됩니다. 예산과 쓰시는 패턴을 알려주시면 맞는 기종부터 함께 골라 드립니다.';
     else if (!matches.length) reason = '‘' + state.q + '’ 기종은 오늘 시세표에 없습니다. 재고와 조건을 확인해 견적을 드립니다.';
-    else reason = (planTier(tier).label || '선택하신 요금제') + ' 기준으로는 지원금이 달라집니다. 오늘 시세와 함께 비교 견적을 드립니다.';
+    else reason = (planTier(tier).label || '선택하신 요금제') + '은 지원금이 요금제마다 달라 오늘 시세표에 없습니다. 선택하신 조건 그대로 1:1로 확인해 드립니다.';
 
-    box.innerHTML = pickBar() + quoteCard(reason) + cardBlock(0);
+    box.innerHTML = pickBar() + quoteCard(reason) + cardBlock(matches[0], 0);
     bindResult(box);
   }
 
@@ -374,6 +429,7 @@
       var keys = Object.keys(prices.offers);
       state.carrier = keys.filter(function (c) { return !isBlocked(c); })[0] || keys[0] || 'SKT';
 
+
       buildControls();
       buildChips();
       bindSeg('#findCarrier', 'carrier');
@@ -391,8 +447,24 @@
           t = setTimeout(function () { state.q = v.trim(); render(); }, 160);
         });
       }
-      var ct = $('#cardToggle');
-      if (ct) ct.addEventListener('change', function () { state.card = ct.checked; render(); });
+      var ctype = $('#cardType');
+      var csel = $('#cardSelect');
+      function fillCardSelect() {
+        if (!csel) return;
+        var list = state.cardType ? cardsFor(state.carrier, state.cardType) : [];
+        csel.innerHTML = '<option value="-1">미적용</option>' + list.map(function (c, i) {
+          return '<option value="' + i + '">' + esc(c.name + ' · 월 ' + won(c.monthly)) + '</option>';
+        }).join('');
+        csel.disabled = !state.cardType || !list.length;
+      }
+      if (ctype) ctype.addEventListener('change', function () {
+        state.cardType = ctype.value; state.cardId = -1; fillCardSelect(); render();
+      });
+      if (csel) csel.addEventListener('change', function () {
+        state.cardId = parseInt(csel.value, 10); render();
+      });
+      state._fillCardSelect = fillCardSelect;
+      fillCardSelect();
       var bt = $('#bundleToggle');
       if (bt) bt.addEventListener('change', function () { state.bundle = bt.checked; render(); });
       var mt = $('#mvnoToggle');

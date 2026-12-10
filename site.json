@@ -26,10 +26,22 @@
         "name": "SKT",
         "note": "요금제 · 부가서비스 · 공시지원금 · T월드",
         "links": [
-          { "label": "요금제", "url": "https://m.tworld.co.kr/product/renewal/mobileplan/list?filters=F02101" },
-          { "label": "부가서비스", "url": "https://m.tworld.co.kr/product/mobileplan-add" },
-          { "label": "공시지원금 조회", "url": "https://shop.tworld.co.kr/notice" },
-          { "label": "T월드", "url": "https://www.tworld.co.kr" }
+          {
+            "label": "요금제",
+            "url": "https://m.tworld.co.kr/product/renewal/mobileplan/list?filters=F02101"
+          },
+          {
+            "label": "부가서비스",
+            "url": "https://m.tworld.co.kr/product/mobileplan-add"
+          },
+          {
+            "label": "공시지원금 조회",
+            "url": "https://shop.tworld.co.kr/notice"
+          },
+          {
+            "label": "T월드",
+            "url": "https://www.tworld.co.kr"
+          }
         ]
       },
       {
@@ -37,10 +49,22 @@
         "name": "KT",
         "note": "요금제 · 부가서비스 · 이용안내 · 제휴카드",
         "links": [
-          { "label": "요금제", "url": "https://product.kt.com/wDic/index.do?CateCode=6002" },
-          { "label": "부가서비스", "url": "https://product.kt.com/wDic/index.do?CateCode=6003" },
-          { "label": "이용안내·할인", "url": "https://help.kt.com/serviceinfo/ShopMobileJoinGuide.do?gubun=sale" },
-          { "label": "제휴카드", "url": "https://product.kt.com/benefit/membership/web/card.html" }
+          {
+            "label": "요금제",
+            "url": "https://product.kt.com/wDic/index.do?CateCode=6002"
+          },
+          {
+            "label": "부가서비스",
+            "url": "https://product.kt.com/wDic/index.do?CateCode=6003"
+          },
+          {
+            "label": "이용안내·할인",
+            "url": "https://help.kt.com/serviceinfo/ShopMobileJoinGuide.do?gubun=sale"
+          },
+          {
+            "label": "제휴카드",
+            "url": "https://product.kt.com/benefit/membership/web/card.html"
+          }
         ]
       },
       {
@@ -48,10 +72,22 @@
         "name": "LG U+",
         "note": "요금제 · 부가서비스 · 공식 홈페이지 · 제휴카드",
         "links": [
-          { "label": "요금제", "url": "https://www.lguplus.com/mobile/plan/mplan/plan-all" },
-          { "label": "부가서비스", "url": "https://www.lguplus.com/mobile/plan/addon/addon-all" },
-          { "label": "공식 홈페이지", "url": "https://www.lguplus.com" },
-          { "label": "제휴카드", "url": "https://www.lguplus.com/benefit-affiliate/card-discount" }
+          {
+            "label": "요금제",
+            "url": "https://www.lguplus.com/mobile/plan/mplan/plan-all"
+          },
+          {
+            "label": "부가서비스",
+            "url": "https://www.lguplus.com/mobile/plan/addon/addon-all"
+          },
+          {
+            "label": "공식 홈페이지",
+            "url": "https://www.lguplus.com"
+          },
+          {
+            "label": "제휴카드",
+            "url": "https://www.lguplus.com/benefit-affiliate/card-discount"
+          }
         ]
       }
     ]
@@ -145,13 +181,6 @@
     }
   ],
   "quote": {
-    "card": {
-      "min": 18000,
-      "max": 20000,
-      "months": 24,
-      "label": "월 30만원 이상 사용 시 청구할인",
-      "note": "통신사 제휴카드 선택 시 월 약 1.8~2만원 청구할인 × 24개월 = 약 43~48만원 통신료 절감 예시. 필수 조건이 아니며, 카드사 전월 실적 조건을 확인해야 합니다."
-    },
     "planTiers": [
       {
         "key": "main",
@@ -170,7 +199,495 @@
       }
     ],
     "midMonthly": 69000,
-    "lowMonthly": 45000
+    "lowMonthly": 45000,
+    "cards": {
+      "SKT": {
+        "installment": [
+          {
+            "brand": "삼성",
+            "name": "T PREMIUM 삼성카드",
+            "monthly": 25000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "현대",
+            "name": "현대카드M Edition3(통신할인형 2.0)",
+            "monthly": 15000,
+            "rate": "5.8"
+          },
+          {
+            "brand": "현대",
+            "name": "현대카드 M Edition3 T라이트2",
+            "monthly": 15000,
+            "rate": "5.8"
+          },
+          {
+            "brand": "농협",
+            "name": "NH농협 T라이트카드",
+            "monthly": 11000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "우리",
+            "name": "T라이트 우리카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "신한",
+            "name": "신한카드 파인애플(아이폰전용)",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "신한",
+            "name": "T라이트 신한카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "삼성",
+            "name": "T라이트 삼성카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "롯데",
+            "name": "롯데카드 T라이트",
+            "monthly": 8000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "KB",
+            "name": "T 라이트 KB국민카드",
+            "monthly": 8000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "삼성",
+            "name": "T나는혜택 삼성카드",
+            "monthly": 7000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "신한",
+            "name": "신한카드 T&LIFE",
+            "monthly": 6000,
+            "rate": "5.9"
+          }
+        ],
+        "bill": [
+          {
+            "brand": "현대",
+            "name": "현대카드M Edition3(통신할인형 2.0)",
+            "monthly": 15000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "T-economy KB국민카드",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "삼성",
+            "name": "T나는혜택 삼성카드",
+            "monthly": 7000,
+            "rate": ""
+          },
+          {
+            "brand": "신한",
+            "name": "신한카드 T&LIFE",
+            "monthly": 6000,
+            "rate": ""
+          },
+          {
+            "brand": "롯데",
+            "name": "롯데카드 TELLO NE",
+            "monthly": 5000,
+            "rate": ""
+          },
+          {
+            "brand": "하나",
+            "name": "CLUB SK 하나카드(모바일)",
+            "monthly": 5000,
+            "rate": ""
+          },
+          {
+            "brand": "하나",
+            "name": "CLUB SK 하나카드(카드)-LTE",
+            "monthly": 4000,
+            "rate": ""
+          },
+          {
+            "brand": "하나",
+            "name": "CLUB SK 하나카드(카드)-일반",
+            "monthly": 2000,
+            "rate": ""
+          }
+        ]
+      },
+      "KT": {
+        "installment": [
+          {
+            "brand": "KB",
+            "name": "KB국민 톡톡Pay",
+            "monthly": 26000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "현대",
+            "name": "현대카드M Edition3(통신할인형 2.0)",
+            "monthly": 15000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "삼성",
+            "name": "삼성카드 t라이크",
+            "monthly": 15000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "신한",
+            "name": "신한카드 Lite플랜",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "롯데",
+            "name": "롯데카드 LocA 라이트할부",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "농협",
+            "name": "NH농협 올원카드",
+            "monthly": 10000,
+            "rate": "5.8"
+          },
+          {
+            "brand": "하나",
+            "name": "하나카드 원더카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "신한",
+            "name": "신한카드 N pay",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "우리",
+            "name": "우리카드 7FLEX",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "KB",
+            "name": "노스페이스 KB국민카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "KB",
+            "name": "KB easy 국민카드",
+            "monthly": 8000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "삼성",
+            "name": "삼성카드 im2",
+            "monthly": 3000,
+            "rate": "5.9"
+          }
+        ],
+        "bill": [
+          {
+            "brand": "현대",
+            "name": "현대카드M Edition3(통신할인형 2.0)",
+            "monthly": 15000,
+            "rate": ""
+          },
+          {
+            "brand": "신한",
+            "name": "신한카드 Mr.Life",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "신한",
+            "name": "신한카드 N pay",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "농협",
+            "name": "NH농협 올원카드",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "우리",
+            "name": "우리카드 7FLEX",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "하나",
+            "name": "하나카드 원더카드",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "롯데",
+            "name": "롯데카드 LocA",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "노스페이스 KB국민카드",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "삼성",
+            "name": "삼성카드 t라이크",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "우리",
+            "name": "우리카드 카드의정석",
+            "monthly": 9000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "KB국민 톡톡Pay",
+            "monthly": 8000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "KB easy 국민카드",
+            "monthly": 8000,
+            "rate": ""
+          },
+          {
+            "brand": "삼성",
+            "name": "삼성카드 im2",
+            "monthly": 7000,
+            "rate": ""
+          },
+          {
+            "brand": "하나",
+            "name": "하나카드 1Q",
+            "monthly": 6000,
+            "rate": ""
+          },
+          {
+            "brand": "롯데",
+            "name": "롯데카드 MT",
+            "monthly": 6000,
+            "rate": ""
+          },
+          {
+            "brand": "신한",
+            "name": "신한카드 쿠팡",
+            "monthly": 6000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "KB 굿데이",
+            "monthly": 5000,
+            "rate": ""
+          },
+          {
+            "brand": "우리",
+            "name": "우리카드(통신 3사)",
+            "monthly": 5000,
+            "rate": ""
+          },
+          {
+            "brand": "농협",
+            "name": "NH농협 zgm",
+            "monthly": 3000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "KB 위대한",
+            "monthly": 3000,
+            "rate": ""
+          }
+        ]
+      },
+      "LGU+": {
+        "installment": [
+          {
+            "brand": "하나",
+            "name": "U+ Family 하나카드",
+            "monthly": 17000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "롯데",
+            "name": "LGU+ x LOCA 라이트할부 롯데카드",
+            "monthly": 15000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "현대",
+            "name": "현대카드M Edition3(통신할인형 2.0)",
+            "monthly": 15000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "신한",
+            "name": "LG U+ Bora 신한카드 Big Plus",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "신한",
+            "name": "LG U+ 애플리즘 신한카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "신한",
+            "name": "LG U+ 스마트플랜 Plus 신한카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "삼성",
+            "name": "U+ 라이트 삼성카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "우리",
+            "name": "LGU+ X 우리카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "롯데",
+            "name": "LGU+ x LOCA 롯데카드",
+            "monthly": 10000,
+            "rate": "7.0"
+          },
+          {
+            "brand": "하나",
+            "name": "LGU+ 더심플 하나카드",
+            "monthly": 10000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "우리",
+            "name": "U+ X36 우리카드",
+            "monthly": 8000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "LGU+ 라이트할부 Ⅱ KB국민카드",
+            "monthly": 8000,
+            "rate": "5.9"
+          },
+          {
+            "brand": "삼성",
+            "name": "LG U+ 삼성카드",
+            "monthly": 7000,
+            "rate": "5.9"
+          }
+        ],
+        "bill": [
+          {
+            "brand": "하나",
+            "name": "U+ Family 하나카드",
+            "monthly": 17000,
+            "rate": ""
+          },
+          {
+            "brand": "현대",
+            "name": "현대카드M Edition3(통신할인형 2.0)",
+            "monthly": 15000,
+            "rate": ""
+          },
+          {
+            "brand": "신한",
+            "name": "LG U+ Bora 신한카드 Big Plus",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "신한",
+            "name": "LG U+ 사장님 통할인",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "우리",
+            "name": "LGU+ X 우리카드",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "하나",
+            "name": "LGU+ 더심플 하나카드",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "롯데",
+            "name": "LGU+ x LOCA 롯데카드",
+            "monthly": 10000,
+            "rate": ""
+          },
+          {
+            "brand": "농협",
+            "name": "NH올원 LG U+ 카드",
+            "monthly": 9000,
+            "rate": ""
+          },
+          {
+            "brand": "우리",
+            "name": "U+ X36 우리카드",
+            "monthly": 8000,
+            "rate": ""
+          },
+          {
+            "brand": "삼성",
+            "name": "LG U+ 삼성카드",
+            "monthly": 7000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "LG U+ 심플라이트Ⅱ KB국민카드",
+            "monthly": 7000,
+            "rate": ""
+          },
+          {
+            "brand": "롯데",
+            "name": "U+ DC 롯데카드",
+            "monthly": 5000,
+            "rate": ""
+          },
+          {
+            "brand": "KB",
+            "name": "U+ KB국민 체크카드",
+            "monthly": 4000,
+            "rate": ""
+          }
+        ]
+      }
+    }
   },
   "operator": {
     "businessName": "주식회사 꿀폰"

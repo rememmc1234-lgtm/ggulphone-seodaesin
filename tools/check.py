@@ -55,7 +55,7 @@ def main():
         if not (top_f < top_p and top_f < top_c): fails.append("맞춤 가격이 히어로 바로 아래가 아님")
 
         # ── 시세표: 기본이 현금완납 기준 ─────────────────────
-        if "-19만원" not in body: fails.append("기본 시세표/히어로에 -19만원 없음")
+        if "-9만원" not in body: fails.append("LG U+ 기본 시세표/히어로에 -9만원(부가서비스 없음 기준) 없음")
         if "차비" in pg.inner_text("#priceTable"): fails.append("시세표에 '차비' 단어")
         if "현금완납가" not in pg.inner_text("#priceTable thead"): fails.append("시세표 머리글이 현금완납가 아님")
         pay = txt(".pay-flag")
@@ -120,18 +120,26 @@ def main():
             fails.append("할부 선택 후 월 납부액이 늘지 않음")
         pg.click("#findPay button[data-key='cash']"); pg.wait_for_timeout(400)
 
-        # ── 카드 토글은 가격을 바꾸지 않음 ──────────────────
+        # ── 제휴카드: 통신사별 단말할부형/요금할인형 선택 ────
         base_price = pg.inner_text(".fr-price b")
-        pg.click("label.switch"); pg.wait_for_timeout(400)
-        if "제휴카드 선택 시" not in txt("#findResult"): fails.append("카드 비교 카드 없음")
-        if pg.inner_text(".fr-price b") != base_price: fails.append("카드 토글이 기본가를 바꿈")
-        pg.click("label.switch"); pg.wait_for_timeout(300)
+        base_total = pg.inner_text(".fr-total strong")
+        pg.select_option("#cardType", "installment"); pg.wait_for_timeout(300)
+        n_inst = len(pg.query_selector_all("#cardSelect option")) - 1
+        if n_inst < 1: fails.append("단말할부형 카드 목록 없음")
+        pg.select_option("#cardSelect", "0"); pg.wait_for_timeout(400)
+        if pg.inner_text(".fr-price b") == base_price: fails.append("단말할부형 카드가 기기값을 바꾸지 않음")
+        pg.select_option("#cardType", "bill"); pg.wait_for_timeout(300)
+        pg.select_option("#cardSelect", "0"); pg.wait_for_timeout(400)
+        t = txt("#findResult")
+        if "요금할인" not in t: fails.append("요금할인형 카드 안내 없음")
+        if pg.inner_text(".fr-total strong") == base_total: fails.append("요금할인형 카드가 월 납부액을 바꾸지 않음")
+        pg.select_option("#cardType", ""); pg.wait_for_timeout(300)
 
-        # ── 선택약정: 현금완납가 + 공시지원금, 25% 할인 ─────
+        # ── 선택약정: 단가표 선약 기준(출고가 − 선약 추가지원금), 25% 할인 ─
         pg.click("#findDiscount button[data-key='seonyak']"); pg.wait_for_timeout(500)
         t=txt("#findResult")
         if "선택약정 기기값" not in t: fails.append("선택약정 기기값 표기 없음")
-        if "823,600원" not in t: fails.append(f"선택약정 기기값 823,600원 아님: {t[:90]}")
+        if "653,600원" not in t: fails.append(f"SKT 선택약정 기기값 653,600원 아님: {t[:90]}")
         if "25%" not in t: fails.append("선택약정 25% 할인 안내 없음")
         if "81,750원" not in t: fails.append(f"25% 할인 월 요금 81,750원 아님: {t[:90]}")
         if "상담" not in t: fails.append("선택약정 정확한 조건 상담 안내 없음")
@@ -140,11 +148,11 @@ def main():
         # ── 미등록 기종 · 저가 요금제 → 견적 카드 ───────────
         pg.fill("#findModel","아이폰 17"); pg.wait_for_timeout(500)
         t3=txt("#findResult")
-        if "1:1 견적 확인하기" not in t3: fails.append("미등록 기종 견적 카드 없음")
+        if "1:1 문의하기" not in t3: fails.append("미등록 기종 견적 카드 없음")
         if "아이폰 17" not in t3: fails.append("견적 카드에 기종 없음")
         pg.fill("#findModel","갤럭시 S26"); pg.wait_for_timeout(400)
         pg.click("#findPlan button[data-key='low']"); pg.wait_for_timeout(400)
-        if "1:1 견적 확인하기" not in txt("#findResult"): fails.append("저가요금제 견적 카드 없음")
+        if "1:1 문의하기" not in txt("#findResult"): fails.append("저가요금제 견적 카드 없음")
         pg.fill("#findModel",""); pg.click("#findPlan button[data-key='main']"); pg.wait_for_timeout(300)
 
         # ── 부가서비스 · 견적 카드 문구 ─────────────────────
