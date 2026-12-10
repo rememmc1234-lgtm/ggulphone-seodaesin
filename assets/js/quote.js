@@ -189,14 +189,14 @@
     }
     var isInst = state.cardType === 'installment';
     var total24 = card.monthly * CARD_MONTHS;
-    var after = total ? Math.max(0, total - (isInst ? 0 : card.monthly)) : null;
+    var before = total && !isInst ? total + card.monthly : null;
     return '<div class="card-note is-on">' +
       '<div class="cn-head"><strong>' + esc(card.name) + '</strong><span>' + esc(cardTypeLabel(state.cardType)) + '</span></div>' +
       '<ul class="cn-list">' +
         '<li>월 ' + esc(won(card.monthly)) + ' × ' + CARD_MONTHS + '개월 = ' + esc(won(total24)) + (isInst ? ' 기기값 선할인' : ' 요금 청구할인') + '</li>' +
         (isInst
           ? '<li>기기값 ' + esc(wonSigned(currentBase(o))) + ' → 카드 적용 ' + esc(wonSigned(currentBase(o) - Math.min(total24, Math.max(0, currentBase(o))))) + ' 기준으로 할부를 계산합니다.</li>'
-          : '<li>월 납부액에서 ' + esc(won(card.monthly)) + '이 빠집니다' + (after ? ' (월 약 ' + esc(won(after)) + ')' : '') + '.</li>') +
+          : '<li>' + (before ? '월 납부액 ' + esc(won(before)) + ' → ' + esc(won(total)) : '월 납부액에서 ' + esc(won(card.monthly)) + '이 빠집니다') + ' (' + esc(won(card.monthly)) + ' × ' + CARD_MONTHS + '개월 할인).</li>') +
         (card.rate ? '<li>할부이자 연 ' + card.rate + '% (24개월 원리금균등)</li>' : '') +
         '<li>카드사 전월 실적·할인 조건 충족 시 적용되는 예시이며, 필수 조건이 아닙니다.</li>' +
       '</ul>' +
