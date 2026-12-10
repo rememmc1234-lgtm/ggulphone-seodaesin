@@ -3,7 +3,7 @@
     "name": "꿀폰",
     "nameEn": "GGULPHONE",
     "company": "주식회사 꿀폰",
-    "slogan": "부산 서대신동 · LG U+ 위탁영업점"
+    "slogan": "부산 서대신동 · 휴대폰 전문 매장"
   },
   "site": {
     "id": "seodaesin",
@@ -173,7 +173,6 @@
     "lowMonthly": 45000
   },
   "operator": {
-    "businessName": "주식회사 꿀폰",
-    "license": "LG유플러스 위탁영업점"
+    "businessName": "주식회사 꿀폰"
   }
 }
