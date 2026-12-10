@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>꿀폰 서대신동점 · 부산 휴대폰 · 오늘의 시세표</title>
+<meta name="description" content="부산 서구 구덕로 327 꿀폰 서대신동점. 매일 오전 업데이트되는 SKT·KT·LGU+ 시세표를 계산식까지 그대로 공개합니다. 제휴카드 없이, 폰 반납 없이.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="꿀폰 서대신동점 · 오늘의 시세표">
+<meta property="og:description" content="공통지원금·매장 추가지원금·요금제 조건까지 그대로 보여드립니다. 부산 서대신동점.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#finder">내 조건 맞춤 가격으로 바로 가기</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="꿀폰 서대신동점 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42" hidden>
+        <svg class="brand-svg" viewBox="0 0 24 24" width="23" height="23" fill="none">
+          <path d="M12 2.4l7.6 4.4v8.7L12 19.9 4.4 15.5V6.8z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+          <path d="M12 7.4c1.7 2 2.9 3.5 2.9 4.9a2.9 2.9 0 1 1-5.8 0c0-1.4 1.2-2.9 2.9-4.9z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">꿀폰</span>
+      <span class="brand-sub" data-branch-sub>서대신동점</span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#finder">맞춤 가격</a>
+      <a href="#price">시세표</a>
+      <a href="#terms">가입 조건</a>
+      <a href="#benefits">매장 혜택</a>
+      <a href="#faq">FAQ</a>
+      <a href="#visit">매장 안내</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="head-phone" data-tel href="tel:">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.3 3.2-1.7 1.3a10 10 0 0 0 5.1 5.1l1.3-1.7L16 12.2v2.6A2.2 2.2 0 0 1 13.8 17C8.4 16.6 3.4 11.6 3 6.2A2.2 2.2 0 0 1 4.2 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span data-phone>0504-0548-3896</span>
+      </a>
+      <a class="btn btn-sm btn-solid" data-kakao href="#visit">1:1 상담</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── 히어로 ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-slogan>부산 서대신동 · LG U+ 위탁영업점</span></p>
+        <h1>꿀처럼 달달한 가격,<br><span class="u">조건 없이</span> 투명하게</h1>
+        <p class="lead">
+          공통지원금도, 매장 추가지원금도 숨기지 않고 계산식까지 그대로 적어 둡니다.
+          카드 가입도, 쓰던 폰 반납도 조건에 없습니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-solid btn-lg" href="#finder">내 조건 맞춤 가격 뽑기</a>
+          <a class="btn btn-ghost btn-lg" href="#price">오늘의 시세표 보기</a>
+        </div>
+        <ul class="trust">
+          <li>제휴카드 없이</li>
+          <li>폰 반납 없이</li>
+          <li>현금완납 기준 시세</li>
+        </ul>
+      </div>
+
+      <aside class="board" aria-labelledby="boardTitle">
+        <div class="board-head">
+          <p class="board-kicker">TODAY'S CONDITION</p>
+          <h2 id="boardTitle">오늘의 대표 조건</h2>
+        </div>
+        <ol class="board-list" id="boardList">
+          <li class="board-row is-skeleton"><span></span><b></b></li>
+          <li class="board-row is-skeleton"><span></span><b></b></li>
+          <li class="board-row is-skeleton"><span></span><b></b></li>
+        </ol>
+        <p class="board-foot"><span data-asof>기준일</span> 단가표 · 만원 단위 · 요금제 조건 확인</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── 내 조건 맞춤 가격 (히어로 바로 아래) ────────────── -->
+  <section class="section finder finder-top" id="finder">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">MY PRICE</p>
+          <h2>내 조건 맞춤 가격 바로 뽑기</h2>
+        </div>
+        <p class="sec-meta"><span><strong>번호이동·기기변경</strong>, <strong>공시지원금·선택약정</strong>, <strong>현금완납·할부</strong>, 요금제까지 고르시면 기기값과 월 예상 납부액이 바로 나옵니다.</span></p>
+      </header>
+
+      <div class="finder-box">
+        <p class="finder-lead"><span class="fl-badge">조건만 눌러도 바로</span> 오늘 시세표에 있는 기종은 아래 조건을 누르는 즉시 가격이 나옵니다.</p>
+        <div class="finder-search">
+          <svg class="fs-ico" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.6" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="findModel">기종 검색</label>
+          <input id="findModel" type="search" inputmode="search" autocomplete="off"
+                 placeholder="기종을 입력하세요 (예: 갤럭시 S25, 아이폰 17, 키즈폰, A36)"
+                 list="findModelList">
+          <datalist id="findModelList"></datalist>
+        </div>
+        <div class="chips" id="findChips" aria-label="빠른 추천 기종"></div>
+
+        <div class="finder-conds">
+          <div class="fcond">
+            <span class="flabel">통신사</span>
+            <div class="seg" id="findCarrier" role="tablist" aria-label="통신사"></div>
+          </div>
+          <div class="fcond">
+            <span class="flabel">개통 유형</span>
+            <div class="seg" id="findType" role="tablist" aria-label="개통 유형"></div>
+          </div>
+          <div class="fcond">
+            <span class="flabel">할인 방식</span>
+            <div class="seg" id="findDiscount" role="tablist" aria-label="할인 방식"></div>
+          </div>
+          <div class="fcond">
+            <span class="flabel">결제 방식</span>
+            <div class="seg" id="findPay" role="tablist" aria-label="결제 방식"></div>
+          </div>
+          <div class="fcond">
+            <span class="flabel">희망 요금제</span>
+            <div class="seg" id="findPlan" role="tablist" aria-label="희망 요금제"></div>
+          </div>
+        </div>
+
+        <div class="finder-opts">
+          <label class="switch">
+            <input type="checkbox" id="cardToggle">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">제휴카드 할인 <strong>(선택)</strong><small>월 30만원 이상 사용 시 청구할인</small></span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="bundleToggle">
+            <span>인터넷+TV 결합 문의 <strong>(선택)</strong></span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="mvnoToggle">
+            <span>알뜰폰 개통 문의 <strong>(선택)</strong></span>
+          </label>
+        </div>
+        <p class="finder-note">알뜰폰(MVNO) 개통 문의도 가능합니다. 쓰시는 요금제와 조건을 알려주시면 함께 비교해 드립니다.</p>
+
+        <div class="finder-result" id="findResult" aria-live="polite">
+          <p class="fr-empty">기종을 입력하거나 추천 기종을 누르면, 고르신 조건 그대로 기기값과 월 예상 납부액이 바로 나옵니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 고객 고민 공감 ─────────────────────────────────────── -->
+  <section class="section concern" id="concern">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">BEFORE YOU BUY</p>
+          <h2>휴대폰 바꿀 때마다 헷갈리시죠?</h2>
+        </div>
+        <p class="sec-meta">시세표만 봐서는 내가 얼마를 내는지 알기 어렵습니다. 그 부분부터 같이 정리해 드립니다.</p>
+      </header>
+      <div class="concern-grid">
+        <article class="concern-card">
+          <span class="concern-no">01</span>
+          <h3>예산 걱정</h3>
+          <p>기기값이 얼마인지, 매달 얼마가 나가는지 한눈에 보이지 않아 답답하셨죠.</p>
+        </article>
+        <article class="concern-card">
+          <span class="concern-no">02</span>
+          <h3>지원금 비교가 복잡</h3>
+          <p>공통지원금·매장 추가지원금·선택약정이 뒤섞여 어디가 유리한지 비교가 어려우셨죠.</p>
+        </article>
+        <article class="concern-card">
+          <span class="concern-no">03</span>
+          <h3>비싼 요금제 권유 걱정</h3>
+          <p>쓰지도 않는 고가 요금제를 권유받을까 봐 걱정되셨죠.</p>
+        </article>
+      </div>
+      <p class="concern-close">꿀폰은 <strong>기종 · 요금제 · 공시/선약 · 결합</strong>까지 한 번에 투명하게 비교해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ── 오늘의 시세표 / 가입 조건 ──────────────────────────── -->
+  <section class="section price" id="price">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">PRICE SHEET</p>
+          <h2>오늘의 시세표</h2>
+        </div>
+        <p class="sec-meta">
+          <span class="badge-live"><span class="dot" aria-hidden="true"></span>매일 오전 업데이트</span>
+          <span><span data-asof-detail>기준일</span> 단가표 · <span data-basis>공통지원금 기준</span></span>
+        </p>
+      </header>
+      <p class="plan-flag">SK 109요금제 · KT 120요금제 · LG U+ 115요금제 기준 · <strong>부가서비스 없음(필수 부가 미포함)</strong></p>
+      <p class="pay-flag"><strong>현금완납 기준</strong> 시세입니다. 할부로 개통하시면 기기값에 <strong>+5만원</strong>이 더해지고, <strong>연 5.9% 할부이자는 별도</strong>입니다.</p>
+
+      <div class="view-tabs" role="tablist" aria-label="시세표 보기">
+        <button class="view-tab" role="tab" id="tabPrice" aria-controls="panelPrice" aria-selected="true">오늘의 시세</button>
+        <button class="view-tab" role="tab" id="tabTerms" aria-controls="panelTerms" aria-selected="false">가입 조건·유의사항</button>
+      </div>
+
+      <!-- 탭 1: 오늘의 시세 -->
+      <div id="panelPrice" role="tabpanel" aria-labelledby="tabPrice">
+        <div class="controls">
+          <div class="seg" role="tablist" aria-label="통신사" id="carrierTabs"></div>
+          <div class="seg seg-type" role="tablist" aria-label="가입 유형" id="typeTabs"></div>
+        </div>
+
+        <p class="branch-note" id="branchNote" hidden></p>
+
+        <div class="table-scroll">
+          <table class="prices" id="priceTable">
+            <thead>
+              <tr>
+                <th scope="col" class="c-model">기종 <span style="font-weight:500">· 조건</span></th>
+                <th scope="col" class="c-price">출고가</th>
+                <th scope="col" class="c-gongsi">공통지원금</th>
+                <th scope="col" class="c-extra">매장 추가지원금</th>
+                <th scope="col" class="c-final">현금완납가</th>
+              </tr>
+            </thead>
+            <tbody id="priceBody">
+              <tr><td colspan="5" class="loading">시세표를 불러오는 중입니다…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="price-foot">
+          <ul class="notice" id="noticeList"></ul>
+          <div class="plan-inline" id="planInline"></div>
+        </div>
+        <p class="price-links">
+          <a class="btn btn-ghost btn-sm" href="#plans">통신사별 요금제 보기</a>
+          <a class="btn btn-ghost btn-sm" href="#official">통신사 공식 요금제 · 부가서비스 조회</a>
+        </p>
+      </div>
+
+      <!-- 탭 2: 가입 조건·유의사항 -->
+      <div id="panelTerms" role="tabpanel" aria-labelledby="tabTerms" hidden>
+        <div class="cond-panel">
+          <div class="cond-block">
+            <h3>요금제 유지 조건</h3>
+            <div class="table-scroll">
+              <table class="plan-table">
+                <thead>
+                  <tr><th scope="col">통신사</th><th scope="col">대표 요금제</th><th scope="col">월 요금</th><th scope="col">유지 기간</th><th scope="col">이후 변경</th><th scope="col">부가서비스</th></tr>
+                </thead>
+                <tbody id="planBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="cond-block">
+            <h3>결제 방식</h3>
+            <p class="cond-lead">시세표는 <strong>현금완납</strong> 기준입니다. 할부 개통 시 추가 <strong>+5만원</strong>이 발생하며, <strong>연 5.9% 할부이자는 별도</strong>입니다. 24개월 기준 월 납부액은 <a href="#finder">맞춤 가격 계산기</a>에서 바로 확인하실 수 있습니다.</p>
+          </div>
+
+          <div class="cond-block">
+            <h3>선택약정</h3>
+            <p class="cond-lead">선택약정(요금 25% 할인)으로 개통하시면 공시지원금은 적용되지 않습니다. 기기값은 <strong>현금완납가 + 공시지원금</strong>으로 계산하고, 월 요금에서 25%를 할인합니다. 정확한 조건은 카톡·매장 상담으로 확인해 주세요.</p>
+          </div>
+
+          <div class="cond-block">
+            <h3>부가서비스 · 기타 상품</h3>
+            <p class="cond-lead">기본 시세는 부가서비스 미포함 기준입니다. 부가서비스 가입, 기타 결합 상품, 다른 요금제로 개통을 원하시는 경우 별도 문의해 주세요. 알뜰폰(MVNO) 개통 문의도 가능합니다.</p>
+          </div>
+
+          <div class="cond-block">
+            <h3>가입 전 확인하세요</h3>
+            <ul class="notice" id="noticeFull"></ul>
+          </div>
+
+          <div class="cond-block">
+            <h3>조건 요약</h3>
+            <dl class="cond-list" id="condList"></dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 통신사별 요금제 ─────────────────────────────── -->
+  <section class="section plans" id="plans">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">PLAN LIST</p>
+          <h2>통신사별 요금제</h2>
+        </div>
+        <p class="sec-meta">통신사별 요금제명과 월 요금만 간단히 정리했습니다. 요금제별 지원금과 가입 조건은 매장에서 확인해 주세요.</p>
+      </header>
+      <div class="plan-cards" id="planCards"></div>
+    </div>
+  </section>
+
+  <!-- ── 통신사 공식 요금제·부가서비스·지원금 안내 ─────────── -->
+  <section class="section official" id="official">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">CARRIER OFFICIAL</p>
+          <h2>통신사 공식 요금제 · 부가서비스 · 지원금 안내</h2>
+        </div>
+        <p class="sec-meta">통신사 공식 페이지에서 요금제와 부가서비스, 공시지원금, 제휴카드 혜택을 직접 확인하실 수 있습니다. 매장 시세는 이 공시지원금을 기준으로 계산합니다.</p>
+      </header>
+      <div class="official-grid" id="officialGrid"></div>
+      <p class="official-note">공식 홈페이지의 지원금은 요금제·가입 유형·시점에 따라 다르게 표시될 수 있습니다. 정확한 금액은 카톡이나 매장으로 문의해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ── 조건을 붙이지 않습니다 ─────────────────────────────── -->
+  <section class="section terms" id="terms">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">NO CONDITIONS</p>
+          <h2>조건을 붙이지 않습니다</h2>
+        </div>
+        <p class="sec-meta">지원금을 맞추려고 카드를 만들게 하거나, 쓰던 폰을 반납하게 하지 않습니다.</p>
+      </header>
+
+      <div class="term-grid">
+        <article class="term">
+          <h3>제휴카드 강매 없음</h3>
+          <p>카드 발급을 조건으로 지원금을 주지 않습니다. 시세표 가격은 제휴카드 미적용 기준입니다. 필요하실 때만 따로 안내드립니다.</p>
+        </article>
+        <article class="term">
+          <h3>기기 반납 없음</h3>
+          <p>쓰던 폰은 그대로 두고 같은 조건으로 개통합니다. 반납 조건이 붙은 시세와 비교해 보세요.</p>
+        </article>
+        <article class="term">
+          <h3>계산식 그대로 공개</h3>
+          <p>출고가에서 공통지원금과 매장 추가지원금을 뺀 값이 최종가입니다. 부가세 차감도 숨기지 않습니다.</p>
+        </article>
+        <article class="term">
+          <h3>현금완납 · 할부 선택</h3>
+          <p>시세표는 현금완납 기준입니다. 할부로 개통하시면 기기값 +5만원과 연 5.9% 할부이자가 더해지며, 24개월 월 납부액까지 계산해 드립니다.</p>
+        </article>
+      </div>
+
+      <figure class="equation" id="equation">
+        <figcaption>계산 방식</figcaption>
+        <div class="eq-row" id="eqRow"></div>
+        <p class="eq-note">표시 금액은 현금완납 기준입니다. ‘-’(마이너스) 금액은 현금으로 지급하는 차비이며, 부가세 10%를 뺀 뒤 만원 단위로 표시합니다. 요금제 유지 조건을 지켜야 지원금이 유지됩니다.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── 매장 혜택 ──────────────────────────────────────────── -->
+  <section class="section benefits" id="benefits">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">IN-STORE BENEFIT</p>
+          <h2>매장 혜택</h2>
+        </div>
+        <p class="sec-meta">개통으로 끝나지 않습니다. 매장에서 드리는 것과 사후 지원을 그대로 적었습니다.</p>
+      </header>
+      <div class="benefit-list" id="benefitList"></div>
+      <div class="benefit-cta">
+        <a class="btn btn-solid" id="daangnBtn" href="#visit">당근에서 보기</a>
+        <span>당근 비즈프로필에서 매장 소식과 후기를 보실 수 있습니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 후기·신뢰 ──────────────────────────────────────────── -->
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">REVIEW</p>
+          <h2>당근에서 쌓인 평가</h2>
+        </div>
+        <p class="sec-meta">당근 비즈프로필에 등록된 실제 평점과 후기 수입니다. 지어낸 후기는 쓰지 않습니다.</p>
+      </header>
+      <div class="trust-grid" id="trustList"></div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ────────────────────────────────────────────────── -->
+  <section class="section faq" id="faq">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">Q &amp; A</p>
+          <h2>의심되는 부분, 먼저 답해 드립니다</h2>
+        </div>
+        <p class="sec-meta">상담 전에 가장 많이 물으시는 질문입니다.</p>
+      </header>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>제휴카드 꼭 만들어야 하나요?</summary>
+          <div class="faq-a"><p>아니요. 시세표에 적힌 가격은 <strong>제휴카드 미적용</strong> 기준입니다. 제휴카드 할인은 선택 사항이고, 원하실 때만 카드사 전월 실적과 할인 조건을 함께 확인해 드립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>현금완납과 할부, 어떻게 다른가요?</summary>
+          <div class="faq-a"><p>시세표에 적힌 금액은 <strong>현금완납 기준</strong>입니다. 할부로 개통하시면 기기값에 <strong>+5만원</strong>이 더해지고 <strong>연 5.9% 할부이자는 별도</strong>로 붙습니다. 24개월 기준 월 납부액은 <a href="#finder">맞춤 가격 계산기</a>에서 바로 계산해 보실 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>선택약정으로 하면 기기값이 어떻게 되나요?</summary>
+          <div class="faq-a"><p>선택약정(요금 25% 할인)으로 개통하시면 공시지원금은 적용되지 않아 기기값이 <strong>현금완납가 + 공시지원금</strong>으로 바뀝니다. 대신 월 요금에서 25%를 할인받습니다. 정확한 금액은 기종·요금제에 따라 달라지므로 카톡이나 매장에서 확인해 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>부가서비스나 다른 요금제, 알뜰폰으로도 개통할 수 있나요?</summary>
+          <div class="faq-a"><p>네. 기본 시세는 부가서비스 미포함 기준이며, 부가서비스 가입, 기타 결합 상품, 다른 요금제로 개통을 원하시는 경우 별도 문의해 주세요. <strong>알뜰폰(MVNO) 개통 문의</strong>도 가능합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>쓰던 폰 반납해야 하나요?</summary>
+          <div class="faq-a"><p>반납 조건은 없습니다. 쓰던 폰은 그대로 두고 개통하실 수 있습니다. 보상판매를 원하시면 별도로 시세를 확인해 안내드립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>쓰던 번호 그대로 통신사만 바꿀 수 있나요?</summary>
+          <div class="faq-a"><p>네, 번호이동으로 가능합니다. 기존 통신사 위약금과 할부 잔액은 해지 시점에 정산되므로, 상담 때 함께 확인해 드립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>마이너스(-) 금액(차비)은 어떻게 받나요?</summary>
+          <div class="faq-a"><p>‘-’(마이너스) 금액은 매장에서 지급하는 차비입니다. 부가세 10%를 뺀 금액을 만원 단위로 표시하며, 개통과 유지 조건을 확인한 뒤 매장에서 현금으로 지급합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>오늘 매장 가면 바로 개통·데이터 이전 되나요?</summary>
+          <div class="faq-a"><p>재고가 있는 기종은 당일 개통 가능합니다. 방문 전 전화나 카카오톡으로 기종·색상 재고를 확인하시면 기다리지 않고 진행됩니다. 사진·연락처·앱 데이터 이전도 매장에서 함께 해 드립니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 매장 안내 ──────────────────────────────────────────── -->
+  <section class="section visit" id="visit">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">VISIT</p>
+          <h2>매장 안내</h2>
+        </div>
+        <p class="sec-meta"><span data-hours-note>매일 10:00 – 19:00 영업</span> · 방문 전 전화 주시면 대기 없이 상담받으실 수 있습니다.</p>
+      </header>
+      <div class="visit-grid" id="branchGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="brand-name">꿀폰 서대신동점</span>
+      <p>부산 서대신동의 휴대폰 매장.<br>매일 시세를 그대로 공개합니다.</p>
+    </div>
+    <div class="foot-legal">
+      <div id="legalBranches">
+        <p>서대신동점 · 주식회사 꿀폰 · 사업자등록번호 343-88-03426</p>
+      </div>
+      <p><a data-tel href="tel:"><span data-phone>0504-0548-3896</span></a></p>
+      <p class="muted">LG유플러스 위탁영업점 · 표시 금액은 현금완납 기준 단가표이며 재고와 통신사 정책에 따라 달라질 수 있습니다.</p>
+      <p class="muted"><a id="approvalLink" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000196439&YN=1" target="_blank" rel="noopener">사전승낙서 확인</a></p>
+      <p class="copy">© 2026 주식회사 꿀폰</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-bar" aria-label="빠른 상담">
+  <a data-tel href="tel:"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.3 3.2-1.7 1.3a10 10 0 0 0 5.1 5.1l1.3-1.7L16 12.2v2.6A2.2 2.2 0 0 1 13.8 17C8.4 16.6 3.4 11.6 3 6.2A2.2 2.2 0 0 1 4.2 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>전화</a>
+  <a data-kakao href="#visit"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 3.2c3.9 0 7 2.4 7 5.4 0 1.9-1.3 3.5-3.2 4.5l.8 2.7-3.1-1.3a8.7 8.7 0 0 1-1.5.1c-3.9 0-7-2.4-7-5.4s3.1-6 7-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>카톡</a>
+  <a href="#finder" class="is-primary">맞춤 가격</a>
+</nav>
+
+<dialog class="cond" id="condDialog" aria-labelledby="dlgTitle">
+  <button class="dlg-close" id="dlgClose" aria-label="닫기">
+    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <div class="dlg-head">
+    <p class="k">CONDITION</p>
+    <h3 id="dlgTitle">조건</h3>
+    <p id="dlgSub"></p>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+  <div class="dlg-foot">
+    <a class="btn btn-ghost" id="dlgKakao" href="#">카톡 상담</a>
+    <a class="btn btn-solid" id="dlgTel" href="tel:">전화 상담</a>
+  </div>
+</dialog>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/quote.js"></script>
+</body>
+</html>

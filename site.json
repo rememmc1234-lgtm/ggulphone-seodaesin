@@ -1,0 +1,179 @@
+{
+  "brand": {
+    "name": "꿀폰",
+    "nameEn": "GGULPHONE",
+    "company": "주식회사 꿀폰",
+    "slogan": "부산 서대신동 · LG U+ 위탁영업점"
+  },
+  "site": {
+    "id": "seodaesin",
+    "name": "서대신동점",
+    "pageTitle": "꿀폰 서대신동점 · 부산 휴대폰 · 오늘의 시세표",
+    "metaDescription": "부산 서구 구덕로 327 꿀폰 서대신동점. 매일 오전 업데이트되는 SKT·KT·LGU+ 시세표를 계산식까지 그대로 공개합니다. 제휴카드 없이, 폰 반납 없이.",
+    "ogTitle": "꿀폰 서대신동점 · 오늘의 시세표",
+    "ogDescription": "공통지원금·매장 추가지원금·요금제 조건까지 그대로 보여드립니다. 부산 서대신동점."
+  },
+  "links": {
+    "kakao": "http://pf.kakao.com/_ExhFcn/chat",
+    "cafe": "https://cafe.naver.com/orangecxjtm",
+    "approvalLetter": "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000196439&YN=1",
+    "kakaoChannel": "http://pf.kakao.com/_ExhFcn"
+  },
+  "officialLinks": {
+    "items": [
+      {
+        "carrier": "SKT",
+        "name": "SKT",
+        "note": "요금제 · 부가서비스 · 공시지원금 · T월드",
+        "links": [
+          { "label": "요금제", "url": "https://m.tworld.co.kr/product/renewal/mobileplan/list?filters=F02101" },
+          { "label": "부가서비스", "url": "https://m.tworld.co.kr/product/mobileplan-add" },
+          { "label": "공시지원금 조회", "url": "https://shop.tworld.co.kr/notice" },
+          { "label": "T월드", "url": "https://www.tworld.co.kr" }
+        ]
+      },
+      {
+        "carrier": "KT",
+        "name": "KT",
+        "note": "요금제 · 부가서비스 · 이용안내 · 제휴카드",
+        "links": [
+          { "label": "요금제", "url": "https://product.kt.com/wDic/index.do?CateCode=6002" },
+          { "label": "부가서비스", "url": "https://product.kt.com/wDic/index.do?CateCode=6003" },
+          { "label": "이용안내·할인", "url": "https://help.kt.com/serviceinfo/ShopMobileJoinGuide.do?gubun=sale" },
+          { "label": "제휴카드", "url": "https://product.kt.com/benefit/membership/web/card.html" }
+        ]
+      },
+      {
+        "carrier": "LGU+",
+        "name": "LG U+",
+        "note": "요금제 · 부가서비스 · 공식 홈페이지 · 제휴카드",
+        "links": [
+          { "label": "요금제", "url": "https://www.lguplus.com/mobile/plan/mplan/plan-all" },
+          { "label": "부가서비스", "url": "https://www.lguplus.com/mobile/plan/addon/addon-all" },
+          { "label": "공식 홈페이지", "url": "https://www.lguplus.com" },
+          { "label": "제휴카드", "url": "https://www.lguplus.com/benefit-affiliate/card-discount" }
+        ]
+      }
+    ]
+  },
+  "planTable": {
+    "extra": {}
+  },
+  "branches": [
+    {
+      "id": "seodaesin",
+      "name": "서대신동점",
+      "short": "서대신동",
+      "label": "본점",
+      "address": "부산광역시 서구 구덕로 327",
+      "addressExtra": "1층 (서대신동3가, 구덕운동장 인근)",
+      "phone": "050405483896",
+      "phoneDisplay": "0504-0548-3896",
+      "hours": "매일 10:00 – 19:00",
+      "hoursNote": "매일 10:00 – 19:00 영업",
+      "lat": 35.1130099,
+      "lng": 129.0160996,
+      "transit": "지하철 1호선 서대신역 도보 약 9분(600m)",
+      "daangn": "https://www.daangn.com/kr/local-profile/%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC-%EA%BF%80%ED%8F%B0-hovc9vhqanm9/",
+      "rating": {
+        "score": 4.9,
+        "reviews": 62,
+        "regulars": 93
+      },
+      "legal": "주식회사 꿀폰",
+      "businessNo": "343-88-03426",
+      "carriers": [
+        "SKT",
+        "KT",
+        "LGU+"
+      ],
+      "blocked": [],
+      "skNote": ""
+    }
+  ],
+  "benefits": [
+    {
+      "no": "01",
+      "title": "충전기 · 보호필름 · 투명케이스",
+      "desc": "매장에서 개통하시면 충전기, 보호필름, 투명케이스를 기본으로 드립니다."
+    },
+    {
+      "no": "02",
+      "title": "기기 설정 · 데이터 이전",
+      "desc": "새 폰으로 사진·연락처·앱까지 옮기는 작업을 매장에서 함께 해 드립니다."
+    },
+    {
+      "no": "03",
+      "title": "개통 후 사후지원",
+      "desc": "요금제 변경, 부가서비스 해지, 기기 이상까지 개통한 매장으로 바로 문의하세요."
+    },
+    {
+      "no": "04",
+      "title": "방문 예약 상담",
+      "desc": "카카오톡이나 전화로 시간을 정해 오시면 기다리지 않고 상담받으실 수 있습니다."
+    }
+  ],
+  "reviews": [
+    {
+      "branch": "서대신동점",
+      "score": 4.9,
+      "count": 62,
+      "regulars": 93,
+      "url": "https://www.daangn.com/kr/local-profile/%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC-%EA%BF%80%ED%8F%B0-hovc9vhqanm9/"
+    }
+  ],
+  "trustCards": [
+    {
+      "k": "당근 평점",
+      "v": "4.9",
+      "d": "당근 비즈프로필에 등록된 실제 평점"
+    },
+    {
+      "k": "등록 후기",
+      "v": "62건",
+      "d": "당근 비즈프로필에 쌓인 후기 수"
+    },
+    {
+      "k": "단골 고객",
+      "v": "93명",
+      "d": "당근 단골로 등록한 고객 수"
+    },
+    {
+      "k": "기본 제공",
+      "v": "충전기 · 보호필름 · 투명케이스",
+      "d": "매장 개통 시 기본 제공"
+    }
+  ],
+  "quote": {
+    "card": {
+      "min": 18000,
+      "max": 20000,
+      "months": 24,
+      "label": "월 30만원 이상 사용 시 청구할인",
+      "note": "통신사 제휴카드 선택 시 월 약 1.8~2만원 청구할인 × 24개월 = 약 43~48만원 통신료 절감 예시. 필수 조건이 아니며, 카드사 전월 실적 조건을 확인해야 합니다."
+    },
+    "planTiers": [
+      {
+        "key": "main",
+        "label": "무제한 대표 요금제",
+        "desc": "시세표 기준 요금제"
+      },
+      {
+        "key": "mid",
+        "label": "중가 요금제",
+        "desc": "월 6~7만원대 예시 · 지원금 별도 산정"
+      },
+      {
+        "key": "low",
+        "label": "저가 요금제",
+        "desc": "월 4만원대 예시 · 지원금 별도 산정"
+      }
+    ],
+    "midMonthly": 69000,
+    "lowMonthly": 45000
+  },
+  "operator": {
+    "businessName": "주식회사 꿀폰",
+    "license": "LG유플러스 위탁영업점"
+  }
+}
