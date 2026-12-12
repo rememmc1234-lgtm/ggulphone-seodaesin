@@ -168,6 +168,29 @@ def main():
         if "알뜰폰" not in dlg: fails.append("모달에 알뜰폰 안내 없음")
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
 
+
+        # ── 폰파는녀석들 벤치마킹 구성 요소 ─────────────────
+        for sel in ["#detail", "#contact", "#detailCarriers", "#bizInfo", "#approvalLinkInline", "#finder"]:
+            if not pg.query_selector(sel): fails.append(f"{sel} 없음")
+        n_doors = len(pg.query_selector_all("#contact .door"))
+        if n_doors != 4: fails.append(f"상담 문 개수 {n_doors} (4개여야 함)")
+        n_dc = len(pg.query_selector_all("#detailCarriers .dc"))
+        if n_dc != 3: fails.append(f"통신사별 조건 {n_dc}개 (3개여야 함)")
+        if len(pg.query_selector_all("#detail .detail-list li")) != 11:
+            fails.append("판매 조건 11개 아님")
+        if len(pg.query_selector_all("#contact .cb-item")) != 3:
+            fails.append("채널 코드 버튼 3개 아님")
+        if len(pg.query_selector_all("#bizInfo > div")) < 6:
+            fails.append("사업자 정보 항목 부족")
+        if "불법보조금을 지원하지 않습니다" not in txt("#detail"):
+            fails.append("불법보조금 미지원 고지 없음")
+        if "사전승낙" not in txt("#contact"):
+            fails.append("상담 영역에 무선 사전승낙서 없음")
+        if "인터넷" in body or "유선" in body:
+            fails.append("유선(인터넷) 문구 남음")
+        href = pg.get_attribute("#formBtn", "href") or ""
+        if not href or href == "#": fails.append("상담 신청서 버튼 링크 비어 있음")
+
         # ── 콘솔 오류 ───────────────────────────────────────
         pg.reload(wait_until="load"); pg.wait_for_timeout(1000)
         if errs: fails.append(f"pageerror {errs}")

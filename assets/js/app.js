@@ -69,7 +69,17 @@
     if (s.links && s.links.approvalLetter) {
       var link = $('#approvalLink');
       if (link) { link.href = s.links.approvalLetter; link.hidden = false; }
+      $$('[data-approval]').forEach(function (a) { a.href = s.links.approvalLetter; });
     }
+    // 상담 신청서(스모어 등) 링크가 site.json 에 들어오면 그 링크로, 없으면 카톡 접수로 연결한다.
+    var formUrl = ((s.links && s.links.form) || '').trim();
+    var formDoor = $('#doorForm'), formBtn = $('#formBtn');
+    if (formBtn) {
+      if (formUrl) { formBtn.href = formUrl; formBtn.textContent = '신청서 작성하기'; }
+      else if (kakao) { formBtn.href = kakao; formBtn.textContent = '카톡으로 신청하기'; formBtn.removeAttribute('target'); }
+    }
+    if (formDoor && (formUrl || kakao)) formDoor.hidden = false;
+    $$('[data-daangn]').forEach(function (a) { if (main.daangn) a.href = main.daangn; });
 
     var legal = $('#legalBranches');
     if (legal) {
@@ -363,6 +373,57 @@
     }).join('');
   }
 
+  /* ── 판매 상세: 통신사별 조건 ─────────────────────────── */
+  function renderDetailCarriers() {
+    var p = state.prices, s = state.site, box = $('#detailCarriers');
+    if (!p || !s || !box) return;
+    var plans = p.plans || {};
+    var official = {};
+    ((s.officialLinks && s.officialLinks.items) || []).forEach(function (it) { official[it.carrier] = it; });
+    var carriers = Object.keys(plans).filter(function (c) { return !isBlocked(c); });
+    box.innerHTML = carriers.map(function (c) {
+      var v = plans[c], of = official[c] || { links: [] };
+      return '<div class="dc">' +
+        '<div class="dc-head"><b>' + esc(c) + '</b><span>' + esc(v.name) + ' · ' +
+          Number(v.monthly).toLocaleString('ko-KR') + '원</span></div>' +
+        '<ul class="dc-list">' +
+          '<li>약정 24개월 · 요금제 ' + esc(v.keep) + ' 유지</li>' +
+          '<li>이후 ' + esc(v.after) + '</li>' +
+          '<li>' + esc(v.extras) + ' · 제휴카드 선택</li>' +
+          '<li>현금완납 기준 · 할부 시 +5만원, 연 5.9% 이자 별도</li>' +
+        '</ul>' +
+        '<div class="dc-links">' + (of.links || []).map(function (l) {
+          return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
+        }).join('') + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ── 판매 상세: 사업자 정보 ───────────────────────────── */
+  function renderBiz() {
+    var s = state.site, box = $('#bizInfo');
+    if (!s || !box) return;
+    var b = branch();
+    var rows = [];
+    if (b.legal) rows.push(['사업자명', esc(b.legal)]);
+    if (b.ceo) rows.push(['대표자', esc(b.ceo)]);
+    if (b.businessNo) rows.push(['사업자번호', esc(b.businessNo)]);
+    if (b.address) rows.push(['주소', esc(b.address + (b.addressExtra ? ' ' + b.addressExtra : ''))]);
+    if (b.phoneDisplay) rows.push(['전화', '<a href="tel:' + esc(b.phone) + '">' + esc(b.phoneDisplay) + '</a>']);
+    if (b.opened) rows.push(['개업일', esc(b.opened)]);
+    if (b.carriers && b.carriers.length) rows.push(['취급 통신사', esc(b.carriers.join(' · '))]);
+    var appr = (s.links && s.links.approvalLetter) || '';
+    if (appr) {
+      var id = (appr.match(/PRECON_REQ_ID=([A-Z0-9]+)/) || [])[1] || '';
+      rows.push(['무선 사전승낙서', '<a href="' + esc(appr) + '" target="_blank" rel="noopener">' +
+        esc(id || '확인하기') + ' · 확인하기</a>']);
+    }
+    if (b.certNo) rows.push(['인증서 번호', esc(b.certNo)]);
+    box.innerHTML = rows.map(function (r) {
+      return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
+    }).join('');
+  }
+
   /* ── 통신사 공식 지원금·제휴카드 링크 ─────────────────── */
   function renderOfficial() {
     var s = state.site, box = $('#officialGrid');
@@ -434,6 +495,22 @@
     if (location.hash === '#terms-detail') select(1);
   }
 
+  /* ── 채널 코드 복사 ───────────────────────────────────── */
+  function initCode() {
+    $$('.cb-item').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.getAttribute('data-code') || (btn.textContent || '').trim();
+        var done = function () {
+          btn.classList.add('is-copied');
+          setTimeout(function () { btn.classList.remove('is-copied'); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () {});
+        }
+      });
+    });
+  }
+
   function initHeader() {
     var head = $('#siteHead');
     var onScroll = function () { head.classList.toggle('is-stuck', window.scrollY > 8); };
@@ -469,6 +546,7 @@
   function boot() {
     initHeader();
     initTabs();
+    initCode();
 
     Promise.all([loadJSON('prices.json'), loadJSON('site.json')])
       .then(function (res) {
@@ -495,6 +573,8 @@
         renderBranches();
         renderPlanTable();
         renderOfficial();
+        renderDetailCarriers();
+        renderBiz();
       })
       .catch(function (err) {
         console.error(err);

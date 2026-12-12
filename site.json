@@ -16,7 +16,8 @@
   "links": {
     "kakao": "http://pf.kakao.com/_ExhFcn/chat",
     "approvalLetter": "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000196439&YN=1",
-    "kakaoChannel": "http://pf.kakao.com/_ExhFcn"
+    "kakaoChannel": "http://pf.kakao.com/_ExhFcn",
+    "form": ""
   },
   "officialLinks": {
     "items": [
@@ -123,7 +124,9 @@
         "LGU+"
       ],
       "blocked": [],
-      "skNote": ""
+      "skNote": "",
+      "ceo": "신동훈",
+      "certNo": "KP25101510886I002"
     }
   ],
   "benefits": [

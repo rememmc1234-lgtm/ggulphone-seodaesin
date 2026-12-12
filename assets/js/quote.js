@@ -5,7 +5,7 @@
    - 선택약정: 기기값 = 단가표 선택약정 기준(출고가 − 선택약정 추가지원금), 월 요금 25% 할인
    - 제휴카드: 통신사별 단말할부형(라이트할부)=기기값 24개월분 선할인 / 요금할인형(청구할인)=월 요금 할인
    - 그 밖(다른 기종, 중가/저가 요금제, KT 선택약정) → 1:1 견적 문의 카드
-   - 제휴카드·결합·알뜰폰은 '선택' 항목. 기본 가격은 언제나 제휴카드 미적용 기준. */
+   - 제휴카드·알뜰폰은 '선택' 항목. 기본 가격은 언제나 제휴카드 미적용 기준. */
 (function () {
   'use strict';
 
@@ -23,7 +23,7 @@
   };
 
   var prices = null, site = null, branch = {}, quoteCfg = {};
-  var state = { q: '', carrier: 'SKT', type: 'MNP', discount: 'gongsi', pay: 'cash', plan: 'main', cardType: '', cardId: -1, bundle: false, mvno: false };
+  var state = { q: '', carrier: 'SKT', type: 'MNP', discount: 'gongsi', pay: 'cash', plan: 'main', cardType: '', cardId: -1, mvno: false };
   var DISCOUNT = [{ key: 'gongsi', label: '공통지원금' }, { key: 'seonyak', label: '선택약정' }];
   var PAYMENTS = [{ key: 'cash', label: '현금완납' }, { key: 'install', label: '할부개통' }];
   var INSTALL_ADD = 50000, INSTALL_RATE = 0.059, INSTALL_MONTHS = 24, SEONYAK_OFF = 0.25, CARD_MONTHS = 24;
@@ -240,7 +240,6 @@
       planTier(state.plan).label || ''];
     var card = currentCard();
     if (card) chips.push(card.name + ' (' + (state.cardType === 'installment' ? '단말할부형' : '요금할인형') + ')');
-    if (state.bundle) chips.push('인터넷+TV 결합');
     if (state.mvno) chips.push('알뜰폰 문의');
     return '<div class="fr-pick"><span class="fp-k">내가 고른 조건</span>' +
       chips.filter(Boolean).map(function (c) {
@@ -279,7 +278,6 @@
       '</div>' +
       '<div class="fr-calcs">' + calcRows + '</div>' +
       monthlyBlock(o, m) +
-      (state.bundle ? '<p class="fr-bundle">인터넷+TV 결합 조건도 함께 상담해 드립니다.</p>' : '') +
       (state.mvno ? '<p class="fr-bundle">알뜰폰(MVNO) 개통 문의도 함께 넣어 상담해 드립니다.</p>' : '') +
       '<div class="fr-actions">' +
         '<button type="button" class="btn btn-ghost btn-sm" data-open="' + idx + '">ⓘ 조건 자세히 보기</button>' +
@@ -298,7 +296,6 @@
       ['결제 방식', state.pay === 'cash' ? '현금완납' : '할부개통 (24개월)'],
       ['희망 요금제', planTier(state.plan).label || ''],
       ['제휴카드', currentCard() ? currentCard().name + ' · ' + cardTypeLabel(state.cardType) + ' · 월 ' + won(currentCard().monthly) : '미적용'],
-      ['인터넷+TV 결합', state.bundle ? '문의' : '해당 없음'],
       ['알뜰폰(MVNO)', state.mvno ? '개통 문의' : '해당 없음']
     ];
     return lines;
@@ -465,8 +462,6 @@
       });
       state._fillCardSelect = fillCardSelect;
       fillCardSelect();
-      var bt = $('#bundleToggle');
-      if (bt) bt.addEventListener('change', function () { state.bundle = bt.checked; render(); });
       var mt = $('#mvnoToggle');
       if (mt) mt.addEventListener('change', function () { state.mvno = mt.checked; render(); });
 

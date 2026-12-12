@@ -2,3 +2,6 @@
 Thumbs.db
 *.log
 preview-*.png
+
+__pycache__/
+*.pyc

@@ -89,6 +89,78 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "제휴카드 꼭 만들어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 시세표에 적힌 가격은 제휴카드 미적용 기준입니다. 제휴카드 할인은 선택 사항이고, 원하실 때만 카드사 전월 실적과 할인 조건을 함께 확인해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "현금완납과 할부, 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시세표에 적힌 금액은 현금완납 기준입니다. 할부로 개통하시면 기기값에 5만원이 더해지고 연 5.9% 할부이자는 별도로 붙습니다. 24개월 기준 월 납부액은 홈페이지 맞춤 가격 계산기에서 확인하실 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "선택약정으로 하면 기기값이 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "선택약정(요금 25% 할인)으로 개통하시면 공시지원금은 적용되지 않아 기기값이 현금완납가 + 공시지원금으로 바뀝니다. 대신 월 요금에서 25%를 할인받습니다. 정확한 금액은 기종과 요금제에 따라 다르므로 카톡이나 매장에서 확인해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부가서비스나 다른 요금제, 알뜰폰으로도 개통할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 기본 시세는 부가서비스 미포함 기준이며, 부가서비스 가입이나 다른 요금제, 알뜰폰(MVNO) 개통은 별도 문의해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "쓰던 폰 반납해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "반납 조건은 없습니다. 쓰던 폰은 그대로 두고 개통하실 수 있습니다. 보상판매를 원하시면 별도로 시세를 확인해 안내드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "쓰던 번호 그대로 통신사만 바꿀 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 번호이동으로 가능합니다. 기존 통신사 위약금과 할부 잔액은 해지 시점에 정산되므로 상담 때 함께 확인해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "마이너스(-) 금액(차비)은 어떻게 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'-' 마이너스 금액은 매장에서 지급하는 차비입니다. 부가세 10%를 뺀 금액을 만원 단위로 표시하며, 개통과 유지 조건을 확인한 뒤 매장에서 현금으로 지급합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "오늘 매장 가면 바로 개통·데이터 이전 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "재고가 있는 기종은 당일 개통 가능합니다. 방문 전 전화나 카카오톡으로 기종과 색상 재고를 확인하시면 기다리지 않고 진행됩니다. 사진과 연락처, 앱 데이터 이전도 매장에서 함께 해 드립니다."
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -114,9 +186,10 @@
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#finder">맞춤 가격</a>
       <a href="#price">시세표</a>
-      <a href="#terms">가입 조건</a>
+      <a href="#detail">판매 상세</a>
       <a href="#benefits">매장 혜택</a>
       <a href="#faq">FAQ</a>
+      <a href="#contact">상담</a>
       <a href="#visit">매장 안내</a>
     </nav>
 
@@ -147,6 +220,7 @@
           <a class="btn btn-ghost btn-lg" href="#price">오늘의 시세표 보기</a>
         </div>
         <ul class="trust">
+          <li>부가서비스 없이</li>
           <li>제휴카드 없이</li>
           <li>폰 반납 없이</li>
           <li>현금완납 기준 시세</li>
@@ -230,10 +304,6 @@
             <small class="fcard-note">통신사별 카드를 고르면 기기값·월 납부액에 바로 반영됩니다. 카드사 전월 실적 조건 충족 시 예시이며, 시세표 기본 가격은 미적용입니다.</small>
           </div>
           <label class="check">
-            <input type="checkbox" id="bundleToggle">
-            <span>인터넷+TV 결합 문의 <strong>(선택)</strong></span>
-          </label>
-          <label class="check">
             <input type="checkbox" id="mvnoToggle">
             <span>알뜰폰 개통 문의 <strong>(선택)</strong></span>
           </label>
@@ -257,6 +327,15 @@
         </div>
         <p class="sec-meta">시세표만 봐서는 내가 얼마를 내는지 알기 어렵습니다. 그 부분부터 같이 정리해 드립니다.</p>
       </header>
+
+      <div class="voice">
+        <p class="voice-k">손님이 먼저 꺼내는 말</p>
+        <p class="voice-line">🗣️ “폰팔이들은 도저히 믿음이 안 가…”</p>
+        <p class="voice-line">🗣️ “진짜 믿을 만한 매장 찾기가 너무 어려워.”</p>
+        <p class="voice-line">🗣️ “휴대폰성지가 싸다던데, 어디가 진짜인지 모르겠어.”</p>
+        <p class="voice-note">휴대폰을 바꾸는 과정에서 위와 같은 고민을 하게 되실 겁니다. 그래서 저희는 <strong>가격보다 조건</strong>을 먼저 보여드립니다.</p>
+      </div>
+
       <div class="concern-grid">
         <article class="concern-card">
           <span class="concern-no">01</span>
@@ -274,7 +353,31 @@
           <p>쓰지도 않는 고가 요금제를 권유받을까 봐 걱정되셨죠.</p>
         </article>
       </div>
-      <p class="concern-close">꿀폰은 <strong>기종 · 요금제 · 공시/선약 · 결합</strong>까지 한 번에 투명하게 비교해 드립니다.</p>
+
+      <div class="principle">
+        <h3>저희가 지키는 원칙 세 가지</h3>
+        <ol class="principle-list">
+          <li>
+            <span class="pr-no">01</span>
+            <div><strong>휴대폰도 가전제품입니다.</strong>
+              <p>사고 끝이 아니라 개통 뒤 요금 관리와 A/S까지 봅니다.</p></div>
+          </li>
+          <li>
+            <span class="pr-no">02</span>
+            <div><strong>부가서비스·카드·반납은 조건이 아닙니다.</strong>
+              <p>요금제만 가입한 조건이 그대로 시세표 가격입니다. 원하실 때만 선택해서 안내드립니다.</p></div>
+          </li>
+          <li>
+            <span class="pr-no">03</span>
+            <div><strong>요금제는 쓰시는 양에 맞춥니다.</strong>
+              <p>높은 요금제를 권하지 않고, 6개월 뒤 어떤 요금제로 내리면 되는지까지 알려드립니다.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <p class="concern-close">꿀폰은 <strong>기종 · 요금제 · 공시/선약 · 제휴카드</strong>까지 한 번에 투명하게 비교해 드립니다.</p>
+
+      <p class="concern-sign">내 지인에게 소개할 수 있는 매장이 되겠습니다. 비교만 하셔도 괜찮습니다.</p>
     </div>
   </section>
 
@@ -293,6 +396,24 @@
       </header>
       <p class="plan-flag">SK 109요금제 · KT 120요금제 · LG U+ 115요금제 기준 · <strong>부가서비스 없음(필수 부가 미포함)</strong></p>
       <p class="pay-flag"><strong>현금완납 기준</strong> 시세입니다. 할부로 개통하시면 기기값에 <strong>+5만원</strong>이 더해지고, <strong>연 5.9% 할부이자는 별도</strong>입니다.</p>
+
+      <ol class="read-guide" aria-label="시세표 보는 법">
+        <li>
+          <span class="rg-no">01</span>
+          <p class="rg-t">요금제부터 확인</p>
+          <p class="rg-d">표의 금액은 대표 요금제를 <strong>6개월</strong> 유지하는 조건입니다. 그 뒤에는 낮은 요금제로 바꾸실 수 있습니다.</p>
+        </li>
+        <li>
+          <span class="rg-no">02</span>
+          <p class="rg-t">두 줄을 빼면 기기값</p>
+          <p class="rg-d"><strong>출고가 − 공통지원금 − 매장 추가지원금 = 현금완납가</strong>. 계산 과정을 숨기지 않고 그대로 적었습니다.</p>
+        </li>
+        <li>
+          <span class="rg-no">03</span>
+          <p class="rg-t">조건은 선택</p>
+          <p class="rg-d">부가서비스·제휴카드·기기 반납은 <strong>의무가 아닙니다</strong>. 붙이거나 빼면 금액이 어떻게 달라지는지 상담 때 같이 계산해 드립니다.</p>
+        </li>
+      </ol>
 
       <div class="view-tabs" role="tablist" aria-label="시세표 보기">
         <button class="view-tab" role="tab" id="tabPrice" aria-controls="panelPrice" aria-selected="true">오늘의 시세</button>
@@ -446,6 +567,55 @@
     </div>
   </section>
 
+  <!-- ── 판매 상세 정보 (조건 · 통신사 · 사업자) ──────────────── -->
+  <section class="section detail" id="detail">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">SALES DETAIL</p>
+          <h2>판매 상세 정보</h2>
+        </div>
+        <p class="sec-meta">계약 전에 확인하셔야 할 조건을 한자리에 모았습니다. 화면을 저장해 두시고 매장에서 그대로 대조해 보세요.</p>
+      </header>
+
+      <div class="detail-grid">
+        <article class="detail-card detail-card-wide">
+          <h3>① 판매 조건</h3>
+          <ul class="badge-row">
+            <li>불법보조금 없음</li>
+            <li>부가서비스 X</li>
+            <li>제휴카드 X</li>
+            <li>기기 반납 X</li>
+            <li>요금제만 가입</li>
+          </ul>
+          <ol class="detail-list">
+            <li>본 매장은 불법보조금을 지원하지 않습니다.</li>
+            <li>부가서비스·제휴카드·기기 반납은 의무가 아닌 선택입니다. 붙이지 않고 요금제만 가입한 조건이 시세표 가격입니다.</li>
+            <li>표시 금액은 최대 지원금(공통지원금 + 매장 추가지원금) 포함 가격이며, 미적용 시 가격이 변동됩니다.</li>
+            <li>현금완납과 할부 중 선택하실 수 있습니다. 할부 개통 시 기기값 +5만원, 연 5.9% 할부이자는 별도입니다.</li>
+            <li>제휴카드는 선택사항이며, 시세표는 제휴카드 미적용 기준입니다.</li>
+            <li>요금제 유지기간은 6개월(186일)이며, 이후에는 더 낮은 요금제로 변경하실 수 있습니다.</li>
+            <li>시세표는 번호이동과 기기변경 조건을 각각 따로 표기합니다.</li>
+            <li>선택약정(요금 25% 할인) 개통 시 공시지원금은 적용되지 않고, 기기값은 출고가 − 선택약정 추가지원금으로 계산합니다.</li>
+            <li>마이너스(-) 금액은 매장에서 지급하는 차비이며, 부가세 10%를 뺀 뒤 만원 단위로 표기합니다.</li>
+            <li>요금제·부가서비스·카드 조건은 통신사 정책에 따라 달라질 수 있고, 실제 계약서에 적힌 조건이 우선합니다.</li>
+            <li>재고와 통신사 정책에 따라 시세는 수시로 변동됩니다. 방문 전 전화나 카톡으로 그날 조건을 확인해 주세요.</li>
+          </ol>
+        </article>
+
+        <article class="detail-card">
+          <h3>② 통신사별 조건</h3>
+          <div class="detail-carriers" id="detailCarriers"></div>
+        </article>
+
+        <article class="detail-card">
+          <h3>③ 사업자 정보</h3>
+          <dl class="biz" id="bizInfo"></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ── 매장 혜택 ──────────────────────────────────────────── -->
   <section class="section benefits" id="benefits">
     <div class="wrap">
@@ -522,6 +692,67 @@
           <summary>오늘 매장 가면 바로 개통·데이터 이전 되나요?</summary>
           <div class="faq-a"><p>재고가 있는 기종은 당일 개통 가능합니다. 방문 전 전화나 카카오톡으로 기종·색상 재고를 확인하시면 기다리지 않고 진행됩니다. 사진·연락처·앱 데이터 이전도 매장에서 함께 해 드립니다.</p></div>
         </details>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 상담 · 채널 코드 (전환) ───────────────────────────── -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="kicker">CONTACT</p>
+          <h2>상담은 네 가지 길로 열려 있습니다</h2>
+        </div>
+        <p class="sec-meta">전화·카톡·상담 신청서·당근 중 편하신 방법으로 연락 주세요. 오늘 시세 기준으로 조건을 정리해 드립니다. 비교만 하셔도 괜찮습니다.</p>
+      </header>
+
+      <div class="door-grid">
+        <article class="door">
+          <span class="door-no">01</span>
+          <h3>카카오톡 1:1 상담</h3>
+          <p>기종과 조건을 채팅으로 남겨 주시면 오늘 시세 기준으로 정리해 드립니다.</p>
+          <a class="btn btn-solid btn-sm" data-kakao href="#visit">카톡으로 상담하기</a>
+        </article>
+        <article class="door">
+          <span class="door-no">02</span>
+          <h3>전화 상담</h3>
+          <p class="door-tel"><a data-tel href="tel:"><span data-phone>0504-0548-3896</span></a></p>
+          <p class="door-sub"><span data-hours-note>매일 10:00 – 19:00 영업</span></p>
+          <a class="btn btn-ghost btn-sm" data-tel href="tel:">전화 걸기</a>
+        </article>
+        <article class="door" id="doorForm" hidden>
+          <span class="door-no">03</span>
+          <h3>상담 신청서</h3>
+          <p>원하는 기종과 요금제를 미리 적어 보내주시면 방문 전에 조건을 확인해 드립니다.</p>
+          <a class="btn btn-ghost btn-sm" id="formBtn" href="#" target="_blank" rel="noopener">신청서 작성하기</a>
+        </article>
+        <article class="door">
+          <span class="door-no">04</span>
+          <h3>당근 단골 맺기</h3>
+          <p>단골로 등록해 두시면 매장 소식과 실제 후기를 가장 먼저 보실 수 있습니다.</p>
+          <a class="btn btn-ghost btn-sm" data-daangn href="#" target="_blank" rel="noopener">당근에서 보기</a>
+        </article>
+      </div>
+
+      <div class="codebox">
+        <div class="cb-head">
+          <p class="cb-k">CHANNEL CODE</p>
+          <h3>어디서 보고 오셨는지, 한마디만 남겨주세요</h3>
+          <p class="cb-d">카카오톡 소식·당근·네이버에서 보고 연락 주셨다면 아래 문구를 그대로 말씀해 주세요. 채널별로 조건을 한 번 더 확인해 드립니다.</p>
+        </div>
+        <div class="cb-list">
+          <button type="button" class="cb-item" data-code="카카오톡 소식 보고 왔어요"><span>카카오톡 소식</span><b>보고 왔어요</b></button>
+          <button type="button" class="cb-item" data-code="당근 보고 왔어요"><span>당근마켓</span><b>보고 왔어요</b></button>
+          <button type="button" class="cb-item" data-code="네이버 보고 왔어요"><span>네이버</span><b>보고 왔어요</b></button>
+        </div>
+        <p class="cb-note">문구를 누르면 복사됩니다. 채팅으로 붙여 넣어 보내주셔도 됩니다.</p>
+      </div>
+
+      <div class="contact-legal">
+        <p><strong>사업자 무선 사전승낙서</strong>를 보유하고 게시하고 있습니다. 아래 링크에서 직접 확인하실 수 있습니다.</p>
+        <a id="approvalLinkInline" data-approval href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000196439&amp;YN=1" target="_blank" rel="noopener">무선 사전승낙서 확인 →</a>
       </div>
     </div>
   </section>
