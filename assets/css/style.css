@@ -1064,3 +1064,5 @@ dialog.cond::backdrop { background: rgba(10,10,12,0.42); backdrop-filter: blur(3
 
 /* 앵커 이동 시 스티키 헤더에 제목이 가리지 않게 */
 section[id], div[id] { scroll-margin-top: 78px; }
+
+.detail-fallback { font-size: 12.5px; color: var(--muted); line-height: 1.7; word-break: keep-all; }
