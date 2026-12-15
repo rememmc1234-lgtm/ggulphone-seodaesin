@@ -130,7 +130,7 @@ def main():
             fails.append("서대신 사전승낙서 링크 없음")
         if "PRE0000193103" in html:
             fails.append("서대신 페이지에 남포 사전승낙서 ID")
-    if prices["asOf"] != "2026-12-14":
+    if prices["asOf"] != "2026-12-15":
         fails.append("prices.json asOf 변경됨: %s" % prices["asOf"])
     lg = [o for o in prices["offers"]["LGU+"]["MNP"] if o["model"] == "갤럭시 S26"]
     if not lg or lg[0]["price"] != 1254000:
