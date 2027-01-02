@@ -43,7 +43,7 @@ PLANS = {
                 extras="부가서비스 없음"),
     "KT": dict(name="초이스더블 120", monthly=120000, keep="6개월", after="47,000원 이상 요금제로 변경 가능",
                extras="부가서비스 없음"),
-    "LGU+": dict(name="플러스플랜115", monthly=115000, keep="6개월", after="45,000원 이상 요금제로 변경 가능",
+    "LGU+": dict(name="플러스플랜125", monthly=125000, keep="6개월", after="45,000원 이상 요금제로 변경 가능",
                  extras="부가서비스 없음"),
 }
 
