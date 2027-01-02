@@ -270,22 +270,34 @@
 
     var plans = p.plans || {};
     var planKeys = Object.keys(plans).filter(function (c) { return !isBlocked(c); });
+    function planRows(v) {
+      if (v && v.byType) {
+        return ['MNP', 'CHG'].map(function (t) {
+          var e = v.byType[t];
+          return { name: (t === 'MNP' ? '번호이동 ' : '기기변경 ') + e.name, monthly: e.monthly, keep: e.keep, after: e.after, extras: e.extras };
+        });
+      }
+      return [v];
+    }
     $('#planBody').innerHTML = planKeys.map(function (c) {
-      var v = plans[c];
-      return '<tr>' +
-        '<td class="carrier">' + esc(c) + '</td>' +
-        '<td>' + esc(v.name) + '</td>' +
-        '<td class="num">' + Number(v.monthly).toLocaleString('ko-KR') + '원</td>' +
-        '<td>' + esc(v.keep) + '</td>' +
-        '<td>' + esc(v.after) + '</td>' +
-        '<td>' + esc(v.extras) + '</td>' +
-      '</tr>';
+      return planRows(plans[c]).map(function (v, i) {
+        return '<tr>' +
+          (i === 0 ? '<td class="carrier" rowspan="' + planRows(plans[c]).length + '">' + esc(c) + '</td>' : '') +
+          '<td>' + esc(v.name) + '</td>' +
+          '<td class="num">' + Number(v.monthly).toLocaleString('ko-KR') + '원</td>' +
+          '<td>' + esc(v.keep) + '</td>' +
+          '<td>' + esc(v.after) + '</td>' +
+          '<td>' + esc(v.extras) + '</td>' +
+        '</tr>';
+      }).join('');
     }).join('');
 
     $('#planInline').innerHTML = '<h3>요금제 유지 조건</h3>' + planKeys.map(function (c) {
       var v = plans[c];
-      return '<p><strong>' + esc(c) + '</strong> ' + esc(v.name) + ' ' + Number(v.monthly).toLocaleString('ko-KR') +
-        '원 ' + esc(v.keep) + ' 유지</p>';
+      return planRows(v).map(function (e) {
+        return '<p><strong>' + esc(c) + '</strong> ' + esc(e.name) + ' ' + Number(e.monthly).toLocaleString('ko-KR') +
+          '원 ' + esc(e.keep) + ' 유지</p>';
+      }).join('');
     }).join('');
 
     $('#condList').innerHTML = (p.conditions || []).map(function (c) {
@@ -360,7 +372,13 @@
     if (!carriers.length) { box.parentNode.hidden = true; return; }
     box.classList.toggle('cols-2', carriers.length === 2);
     box.innerHTML = carriers.map(function (c) {
-      var rows = [{ name: p.plans[c].name, monthly: p.plans[c].monthly }].concat(extra[c] || []);
+      var pv = p.plans[c];
+      var rows = (pv.byType
+        ? ['MNP', 'CHG'].map(function (t) {
+            var e = pv.byType[t];
+            return { name: (t === 'MNP' ? '번호이동 ' : '기기변경 ') + e.name, monthly: e.monthly };
+          })
+        : [{ name: pv.name, monthly: pv.monthly }]).concat(extra[c] || []);
       return '<article class="plan-card">' +
         '<div class="pc-head"><span class="pc-name">' + esc(c) + '</span>' +
           '<span class="pc-meta">요금제 · 월 요금</span></div>' +
@@ -383,9 +401,12 @@
     var carriers = Object.keys(plans).filter(function (c) { return !isBlocked(c); });
     box.innerHTML = carriers.map(function (c) {
       var v = plans[c], of = official[c] || { links: [] };
+      var ptitle = v.byType
+        ? '번호이동 ' + esc(v.byType.MNP.name) + ' ' + Number(v.byType.MNP.monthly).toLocaleString('ko-KR') + '원 · 기기변경 ' +
+          esc(v.byType.CHG.name) + ' ' + Number(v.byType.CHG.monthly).toLocaleString('ko-KR') + '원'
+        : esc(v.name) + ' · ' + Number(v.monthly).toLocaleString('ko-KR') + '원';
       return '<div class="dc">' +
-        '<div class="dc-head"><b>' + esc(c) + '</b><span>' + esc(v.name) + ' · ' +
-          Number(v.monthly).toLocaleString('ko-KR') + '원</span></div>' +
+        '<div class="dc-head"><b>' + esc(c) + '</b><span>' + ptitle + '</span></div>' +
         '<ul class="dc-list">' +
           '<li>약정 24개월 · 요금제 ' + esc(v.keep) + ' 유지</li>' +
           '<li>이후 ' + esc(v.after) + '</li>' +

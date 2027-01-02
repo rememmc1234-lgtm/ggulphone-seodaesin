@@ -570,6 +570,8 @@ dialog.cond::backdrop { background: rgba(10,10,12,0.42); backdrop-filter: blur(3
   background: var(--bg-2); font-size: 12.5px; color: var(--muted); word-break: keep-all;
 }
 .plan-flag strong { color: var(--ink-soft); font-weight: 700; }
+.plan-flag.lg-cheap { background: #fff6da; color: #6b4e00; box-shadow: inset 0 0 0 1px #f0cf6a; }
+.plan-flag.lg-cheap strong { color: #8a5a00; }
 
 /* ── 고객 고민 공감 ─────────────────────────────────────── */
 .concern { background: #fff; }
